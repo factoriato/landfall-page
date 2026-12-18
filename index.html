@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landfall — One milestone at a time</title>
+  <meta name="description" content="Landfall is a desktop task manager for small teams, built around one active milestone with a goal and a date. A progress track instead of card columns, and unfinished work goes back to the backlog when the milestone closes.">
+  <link rel="canonical" href="https://monkiato.github.io/landfall-page/">
+
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Landfall">
+  <meta property="og:title" content="Landfall — One milestone at a time">
+  <meta property="og:description" content="A task manager for small teams built around one active milestone with a goal and a date. Close it, and unfinished work goes back to the backlog.">
+  <meta property="og:url" content="https://monkiato.github.io/landfall-page/">
+  <meta property="og:image" content="https://monkiato.github.io/landfall-page/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Landfall app icon next to its board: one milestone goal on top and a progress bar for each task">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Landfall — One milestone at a time">
+  <meta name="twitter:description" content="A task manager for small teams built around one active milestone with a goal and a date.">
+  <meta name="twitter:image" content="https://monkiato.github.io/landfall-page/assets/og-image.png">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/screens/board.webp" type="image/webp" media="(prefers-color-scheme: light)">
+  <link rel="preload" as="image" href="assets/screens/board-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Landfall home">
+        <img src="assets/icons/favicon-64.png" alt="" width="28" height="28">
+        <span>Landfall</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary">
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#together">Collaboration</a></li>
+          <li><a href="#pro">Pro</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-copy">
+        <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Task manager for small teams<span class="hide-sm"> · macOS</span></p>
+        <h1 class="reveal" id="hero-title">One milestone at a&nbsp;time.</h1>
+        <p class="lede reveal">Landfall is a desktop task manager built around one active milestone, with one goal and one date. The board shows how close the goal is. Closing the milestone sends everything unfinished back to the backlog.</p>
+        <div class="cta-row reveal">
+          <p class="status">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.28-3.52ZM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.55 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.57-1.22Z" fill="currentColor"/></svg>
+            Coming soon to the Mac App Store
+          </p>
+          <a class="btn btn-ghost btn-lg" href="#how">See how it works
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <p class="fineprint reveal">In development · Free to start · Pro from $4.99 a month · <span class="muted">Windows and Linux later</span></p>
+      </div>
+
+      <div class="container hero-shot reveal">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <figure class="window">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <picture>
+            <source srcset="assets/screens/board-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
+            <source srcset="assets/screens/board.webp" type="image/webp">
+            <img src="assets/screens/board.png" width="1600" height="1009" fetchpriority="high"
+                 alt="Landfall's board for the active milestone Beta launch: the goal &ldquo;Ten outside teams can run a full milestone without our help&rdquo;, 9 days left and 14 of 23 tasks done, above one row per task with a bar that grows from To do toward Done and the assignee's avatar at its end.">
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-tint" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">How it works</p>
+          <h2 id="how-title">One milestone, one goal.</h2>
+          <p>A project has one active milestone: a name, a one-sentence goal and usually a date. The board shows only its tasks, so it always answers what the team is delivering now.</p>
+        </header>
+
+        <article class="feature">
+          <div class="feature-copy reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 6h9M4 12h13M4 18h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="6" r="2" fill="currentColor"/><circle cx="20" cy="12" r="2" fill="currentColor"/><circle cx="13" cy="18" r="2" fill="currentColor"/></svg>
+            </span>
+            <h3>A board that shows progress</h3>
+            <p>Every task is a row with a bar that grows from the first state toward Done, and the assignee&rsquo;s avatar marks where it stands. Long bars are nearly done; short ones have not started. The screen itself shows how close the goal is.</p>
+            <ul class="checks">
+              <li><strong>Goal header:</strong> the goal, the days left and how many tasks are done.</li>
+              <li>States are the team&rsquo;s own. Add, rename, recolor and reorder them.</li>
+              <li>Drag a marker, click a stop or press a number key to move a task.</li>
+              <li>A task can have its own due date when it has to land early.</li>
+            </ul>
+          </div>
+          <figure class="window window-shot feature-media reveal">
+            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Board</span></div>
+            <picture>
+              <source srcset="assets/screens/board-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
+              <source srcset="assets/screens/board-crop.webp" type="image/webp">
+              <img src="assets/screens/board-crop.png" width="1400" height="796" loading="lazy"
+                   alt="The goal header with the milestone goal, a progress strip split into Done, In review, In progress and To do, 9 days left, and below it task rows whose bars end at the columns To do, In progress, In review and Done.">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="feature is-flipped">
+          <div class="feature-copy reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 20V4m0 1h11l-2 3.5L16 12H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Close a milestone, leftovers go to the backlog</h3>
+            <p>Closing is one short flow: a summary, the unfinished tasks, a confirmation. Done work stays with the milestone in History and never returns to the board. Everything unfinished moves to the backlog, unless a task is sent on to the next planned milestone.</p>
+            <ul class="checks">
+              <li>An optional note on whether the goal was reached.</li>
+              <li>Moved tasks keep their history and show how often they were carried over.</li>
+              <li>When the date passes, the milestone is marked overdue. Nothing moves until someone confirms.</li>
+            </ul>
+          </div>
+          <figure class="window window-shot feature-media reveal">
+            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Close milestone</span></div>
+            <picture>
+              <source srcset="assets/screens/close-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
+              <source srcset="assets/screens/close-crop.webp" type="image/webp">
+              <img src="assets/screens/close-crop.png" width="1400" height="865" loading="lazy"
+                   alt="The Close &ldquo;Beta launch&rdquo; dialog: 14 done, 9 unfinished and 3 added mid-milestone, the goal, an optional Goal reached? choice and note, and the line &ldquo;9 tasks move to Backlog, 14 done tasks stay with Beta launch&rdquo;.">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-copy reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+            </span>
+            <h3>A backlog that is a real place</h3>
+            <p>Everything not committed to a milestone waits in one ranked list. Tasks arrive there by hand, from the board, or from a milestone that closed. Chronic leftovers are easy to spot.</p>
+            <ul class="checks">
+              <li>Drag to rank, or send a task to the top or the bottom.</li>
+              <li>Paste several lines to create one task per line.</li>
+              <li>Filter by assignee, label or carried-over tasks.</li>
+            </ul>
+          </div>
+          <figure class="window window-shot feature-media reveal">
+            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Backlog</span></div>
+            <picture>
+              <source srcset="assets/screens/backlog-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
+              <source srcset="assets/screens/backlog-crop.webp" type="image/webp">
+              <img src="assets/screens/backlog-crop.png" width="1400" height="771" loading="lazy"
+                   alt="The backlog: a ranked list of 12 tasks, the first three marked carried over four or three times, each with a label and an assignee avatar.">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="feature is-flipped">
+          <div class="feature-copy reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="7" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="4.5" width="7" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 12h6m0 0-2-2m2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Plan the next one</h3>
+            <p>The backlog on the left, the next milestone on the right. Drag tasks across, or select them and press <kbd>M</kbd>. Start the milestone when the plan is ready.</p>
+            <ul class="checks">
+              <li><strong>Capacity hint</strong> <span class="tag tag-pro">Pro</span>: what is committed against what the team usually finishes.</li>
+              <li><strong>Workload</strong> <span class="tag tag-pro">Pro</span>: each person&rsquo;s share next to their own usual.</li>
+            </ul>
+          </div>
+          <figure class="window window-shot feature-media reveal">
+            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Plan the next milestone</span></div>
+            <picture>
+              <source srcset="assets/screens/planning-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
+              <source srcset="assets/screens/planning-crop.webp" type="image/webp">
+              <img src="assets/screens/planning-crop.png" width="1400" height="822" loading="lazy"
+                   alt="The planning view: the ranked backlog on the left and the planned milestone Public 1.0 on the right, with its goal, due date, a capacity hint saying there is room for about 3 more tasks against a usual 15, and a workload list where Ana has 3 more than usually fits.">
+            </picture>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- Collaboration -->
+    <section class="section" id="together" aria-labelledby="together-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Collaboration</p>
+          <h2 id="together-title">Work together, live.</h2>
+          <p>Sign in with Google, invite people by email or link, and see changes as they happen: tasks advance on the track and comments appear for everyone.</p>
+        </header>
+
+        <article class="feature">
+          <div class="feature-copy reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 14.3c2 .2 3.5 1.7 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Everyone&rsquo;s share at a glance</h3>
+            <p>Group the board by person to see what each member has in this milestone and how far along it is. Filter by person, label or state; the view is personal and never changes what teammates see.</p>
+          </div>
+          <figure class="window window-shot feature-media reveal">
+            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Board · grouped by assignee</span></div>
+            <picture>
+              <source srcset="assets/screens/people-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
+              <source srcset="assets/screens/people-crop.webp" type="image/webp">
+              <img src="assets/screens/people-crop.png" width="1400" height="822" loading="lazy"
+                   alt="The board grouped by assignee: four team members, each with their open and done counts and their task rows on the progress track.">
+            </picture>
+          </figure>
+        </article>
+
+        <div class="work-grid">
+          <figure class="shot-card reveal">
+            <div class="window">
+              <picture>
+                <source srcset="assets/screens/picker-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
+                <source srcset="assets/screens/picker-crop.webp" type="image/webp">
+                <img src="assets/screens/picker-crop.png" width="1400" height="938" loading="lazy"
+                     alt="The assignee picker open on an unassigned task row: Assign to me, No one, and the project's four members.">
+              </picture>
+            </div>
+            <figcaption>
+              <h3>Assign from the row</h3>
+              <p>Click an avatar on the board or in the backlog to assign one task, or a whole selection, without opening it.</p>
+            </figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <div class="window">
+              <picture>
+                <source srcset="assets/screens/task-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
+                <source srcset="assets/screens/task-crop.webp" type="image/webp">
+                <img src="assets/screens/task-crop.png" width="1100" height="1320" loading="lazy"
+                     alt="A task panel for LND-72 Presence avatars on the board: state In review, assignee, label, checklist, and two comments from teammates.">
+              </picture>
+            </div>
+            <figcaption>
+              <h3>Comments and mentions</h3>
+              <p>Each task has a description, a checklist, attachments, comments with @mentions and an activity log.</p>
+            </figcaption>
+          </figure>
+          <figure class="shot-card reveal">
+            <div class="window">
+              <picture>
+                <source srcset="assets/screens/calendar-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
+                <source srcset="assets/screens/calendar-crop.webp" type="image/webp">
+                <img src="assets/screens/calendar-crop.png" width="1400" height="899" loading="lazy"
+                     alt="A month calendar for December with the milestones Private beta, Beta launch and Public 1.0 as bars and dated tasks on their days.">
+              </picture>
+            </div>
+            <figcaption>
+              <h3>Calendar and due-date alerts</h3>
+              <p>Milestones and dated tasks by month or week, across one project or all of them, with alerts before a date arrives.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pro -->
+    <section class="section section-tint" id="pro" aria-labelledby="pro-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Landfall Pro</p>
+          <h2 id="pro-title">Plan from your own history.</h2>
+          <p>Every closed milestone leaves a record of what was committed, finished, carried over and added. Pro turns it into plain guidance for the next plan, and connects Landfall to the team&rsquo;s other tools.</p>
+        </header>
+
+        <article class="feature">
+          <div class="feature-copy reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8m0 0h-5m5 0v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Planning insights <span class="tag tag-pro">Pro</span></h3>
+            <p>How many tasks the team usually finishes, how much work rolls over, how much is added after a milestone starts, and which tasks keep being left behind. Written as sentences, with the numbers behind them.</p>
+            <ul class="checks">
+              <li>Committed against finished for each closed milestone, with the usual capacity marked.</li>
+              <li>A projection for the active milestone at the current pace.</li>
+              <li>Tasks carried over three times or more, ready to split or drop.</li>
+            </ul>
+          </div>
+          <figure class="window window-shot feature-media reveal">
+            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Insights · Milestones</span></div>
+            <picture>
+              <source srcset="assets/screens/insights-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
+              <source srcset="assets/screens/insights-crop.webp" type="image/webp">
+              <img src="assets/screens/insights-crop.png" width="1400" height="822" loading="lazy"
+                   alt="Insights for the last 5 milestones: You usually finish 15 tasks; 30% of committed work rolls over; 1 in 5 tasks is added mid-milestone. Below, finished and carried-over bars per milestone, chronic leftovers and 3 of 5 milestones closed on time.">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="feature is-flipped">
+          <div class="feature-copy reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 20v-6M10 20V9M15 20v-4M20 20V6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Team pace and workload <span class="tag tag-pro">Pro</span></h3>
+            <p>What each person was given and finished in recent milestones, and how dated tasks held their dates. It is about the plan, not the people: each person is compared only with their own usual, there is no ranking, and every number comes with a planning suggestion.</p>
+          </div>
+          <figure class="window window-shot feature-media reveal">
+            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Insights · Team</span></div>
+            <picture>
+              <source srcset="assets/screens/team-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
+              <source srcset="assets/screens/team-crop.webp" type="image/webp">
+              <img src="assets/screens/team-crop.png" width="1400" height="822" loading="lazy"
+                   alt="The Team tab: recommendation cards such as More than usually fits for Ana with a suggestion to spread 3 or 4 tasks, and Milestones start fuller than the usual pace, above the team's pace per milestone.">
+            </picture>
+          </figure>
+        </article>
+
+        <header class="subhead reveal">
+          <h3>Connected to the team&rsquo;s tools <span class="tag tag-pro">Pro</span></h3>
+        </header>
+        <ul class="facts">
+          <li class="fact reveal">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H10l-4 3v-3H5A1.5 1.5 0 0 1 3.5 16V8A1.5 1.5 0 0 1 5 6.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <p class="fact-big">Slack</p>
+            <p>The milestone and task events you choose, posted to a channel.</p>
+          </li>
+          <li class="fact reveal">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <p class="fact-big">Google Calendar</p>
+            <p>Milestones and dated tasks kept in sync on a calendar.</p>
+          </li>
+          <li class="fact reveal">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 8.4v7.2M18 15.6V10a3 3 0 0 0-3-3h-4m0 0 2-2m-2 2 2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <p class="fact-big">GitHub</p>
+            <p>Pull requests and issues linked on tasks, with their live status.</p>
+          </li>
+          <li class="fact reveal">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 4l8 3.5-8 3.5-8-3.5Zm0 4.5 8 3.5 8-3.5M4 16.5 12 20l8-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <p class="fact-big">No limits</p>
+            <p>Unlimited projects and the full history of closed milestones.</p>
+          </li>
+        </ul>
+
+        <div class="agent">
+          <div class="agent-copy reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m7 9-3 3 3 3m10-6 3 3-3 3M14 5l-4 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="feature-title">Your AI agent, on your tasks <span class="tag tag-pro">Pro</span></h3>
+            <p>A local agent API (an MCP server inside the Landfall app) lets your own AI agent read projects and keep tasks up to date: move a task when work starts, link its pull request, leave a summary, file follow-ups in the backlog.</p>
+            <ul class="checks">
+              <li>Listens only on your computer, with a token you create and can revoke.</li>
+              <li>Every change shows as yours, marked &ldquo;via agent&rdquo;.</li>
+              <li>It can&rsquo;t delete tasks, close milestones or change project settings.</li>
+            </ul>
+          </div>
+          <figure class="code reveal">
+            <figcaption><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Connect an MCP client</span></figcaption>
+<pre tabindex="0" aria-label="Example: adding Landfall to an MCP client from the terminal"><code><span class="c"># Settings › Agents › New token, then:</span>
+<span class="k">claude</span> mcp add --transport http landfall \
+  http://127.0.0.1:47800/mcp \
+  --header "Authorization: Bearer &lt;token&gt;"</code></pre>
+            <p class="code-note">Any MCP client works: Streamable HTTP at <code>127.0.0.1:47800/mcp</code> with a bearer token.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Free and Pro</p>
+          <h2 id="pricing-title">The whole milestone loop is free.</h2>
+          <p>Pro adds what makes planning better over time, and the connections to other tools.</p>
+        </header>
+
+        <div class="table-wrap reveal">
+          <table class="plans">
+            <caption>What each plan includes</caption>
+            <thead>
+              <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Free</th><th scope="col">Pro</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Milestones, progress track and the close flow</th><td class="yes"><span class="sr-only">Included</span></td><td class="yes"><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Backlog and planning</th><td class="yes"><span class="sr-only">Included</span></td><td class="yes"><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Calendar and due-date alerts</th><td class="yes"><span class="sr-only">Included</span></td><td class="yes"><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Real-time collaboration, comments and mentions</th><td class="yes"><span class="sr-only">Included</span></td><td class="yes"><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Attachments kept in your Google Drive</th><td class="yes"><span class="sr-only">Included</span></td><td class="yes"><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Active projects you own</th><td>2</td><td>Unlimited</td></tr>
+              <tr><th scope="row">History of closed milestones</th><td>Last 3</td><td>Full</td></tr>
+              <tr><th scope="row">Planning insights</th><td class="no">—<span class="sr-only">Not included</span></td><td class="yes"><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Team pace and workload</th><td class="no">—<span class="sr-only">Not included</span></td><td class="yes"><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Slack, Google Calendar and GitHub</th><td class="no">—<span class="sr-only">Not included</span></td><td class="yes"><span class="sr-only">Included</span></td></tr>
+              <tr><th scope="row">Local agent API (MCP)</th><td class="no">—<span class="sr-only">Not included</span></td><td class="yes"><span class="sr-only">Included</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pricing">
+          <div class="plan-card reveal">
+            <h3>Free</h3>
+            <p class="price"><span class="amount">$0</span></p>
+            <p class="plan-desc">The full milestone loop for a small team.</p>
+            <ul class="checks">
+              <li>Milestones, the progress track and the close flow</li>
+              <li>Backlog, planning and calendar</li>
+              <li>Real-time collaboration</li>
+              <li>2 active projects you own, last 3 closed milestones</li>
+            </ul>
+            <span class="btn btn-ghost btn-block is-disabled" aria-disabled="true">Coming soon</span>
+          </div>
+          <div class="plan-card is-pro reveal">
+            <div class="plan-top">
+              <h3>Landfall Pro</h3>
+              <span class="tag tag-accent">Per person</span>
+            </div>
+            <p class="price"><span class="amount">$4.99</span> <span class="per">per month</span></p>
+            <p class="plan-desc">Or $49.99 per year. A subscription through the Mac App Store, cancel any time.</p>
+            <ul class="checks">
+              <li><strong>Everything in Free</strong>, plus:</li>
+              <li>Planning insights</li>
+              <li>Team pace and workload</li>
+              <li>Slack, Google Calendar and GitHub</li>
+              <li>Local agent API (MCP)</li>
+              <li>Unlimited projects and full history</li>
+            </ul>
+            <span class="btn btn-primary btn-block is-disabled" aria-disabled="true">Coming soon</span>
+          </div>
+        </div>
+        <p class="price-note reveal">Prices in US dollars. The final price is set in the App Store and may vary by country.</p>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section section-tint facts-section" aria-labelledby="privacy-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Privacy</p>
+          <h2 id="privacy-title">Plain about where data lives.</h2>
+        </header>
+        <ul class="facts">
+          <li class="fact reveal">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8L14 3.5Zm0 0V8h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <p class="fact-big">Files stay in your Drive</p>
+            <p>Attachments are stored in the Google Drive of the person who adds them. Landfall keeps a link, not the file.</p>
+          </li>
+          <li class="fact reveal">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 9H7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <p class="fact-big">Synced through the cloud</p>
+            <p>Projects, tasks and comments are stored in Landfall&rsquo;s cloud database so teammates stay in sync. Sign-in is with Google.</p>
+          </li>
+          <li class="fact reveal">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+            <p class="fact-big">Agents stay local</p>
+            <p>The agent API answers only on your own computer, and only to tokens you create.</p>
+          </li>
+          <li class="fact reveal">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m6 6 12 12" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+            <p class="fact-big">No trackers here</p>
+            <p>This site has no analytics, cookies or third-party scripts.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container container-narrow">
+        <header class="section-head reveal">
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">Questions, answered.</h2>
+        </header>
+        <div class="faq reveal">
+          <details>
+            <summary>When can I get Landfall?</summary>
+            <div class="faq-body">
+              <p>Landfall is in development and not available for download yet. The first release is being prepared for the Mac App Store, and this page will link to it once it is published.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Which platforms does it run on?</summary>
+            <div class="faq-body">
+              <p>macOS first. Landfall is built with Tauri, so the same app can run on Windows and Linux; those versions are planned for later.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How large a team is it for?</summary>
+            <div class="faq-body">
+              <p>Small teams, from one person to a handful working on a few projects. Inviting people to a project is free; the free plan is limited by projects and history, not by the number of people.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does it work offline?</summary>
+            <div class="faq-body">
+              <p>Landfall is a synced app and is meant to be used online. It keeps a local copy of your projects, so the last synced state stays readable without a connection, and changes made offline are sent when the connection returns.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What is the agent API?</summary>
+            <div class="faq-body">
+              <p>A small MCP server that runs inside the Landfall desktop app. AI agents on your computer that speak MCP connect to it with a token you create, and can then read projects, create tasks in the backlog, move tasks between states, comment and link pull requests.</p>
+              <p>It acts as you, so teammates see every change as yours, marked &ldquo;via agent&rdquo;. It is part of Landfall Pro and is off until you turn it on.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What happens if Pro ends?</summary>
+            <div class="faq-body">
+              <p>Nothing is deleted. Pro features pause and the data stays readable: projects beyond the free plan&rsquo;s two become read-only, older closed milestones are kept and locked, and insights wait until Pro resumes. Resuming Pro restores everything at once.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How is Pro billed?</summary>
+            <div class="faq-body">
+              <p>Landfall Pro is a per-person subscription sold through the Mac App Store: $4.99 per month or $49.99 per year. Apple handles payment, renewal and cancellation, and the final price may vary by country.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section final-cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-card reveal">
+          <img src="assets/icons/icon-512.webp" alt="" width="96" height="96" loading="lazy">
+          <h2 id="cta-title">Make landfall on every milestone.</h2>
+          <p>Coming soon to the Mac App Store. Free to start.</p>
+          <div class="cta-row">
+            <span class="btn btn-ghost btn-lg is-disabled" aria-disabled="true">Windows and Linux — later</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="strip" aria-hidden="true"><i style="--c:#6cc6a8;--f:14"></i><i style="--c:#f2c94c;--f:2"></i><i style="--c:#4f6bff;--f:3"></i><i style="--c:var(--c-sys);--f:4"></i></div>
+    <div class="container footer-inner">
+      <a class="brand" href="#top" aria-label="Landfall, back to top">
+        <img src="assets/icons/favicon-64.png" alt="" width="24" height="24">
+        <span>Landfall</span>
+      </a>
+      <p class="muted">© 2026 Monkiato</p>
+      <ul class="footer-links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#pro">Pro</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
