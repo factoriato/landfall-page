@@ -15,7 +15,7 @@ const ROOT = new URL("../", import.meta.url).pathname;
 const CHROME = process.argv.includes("--chrome") ? process.argv[process.argv.indexOf("--chrome") + 1] : "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 const STORE = [
-  { file: "1-board", shot: "board", title: "One milestone. One goal. One date.", sub: "The board shows how close the goal is." },
+  { file: "1-board", shot: "board", title: "Every project, one goal in sight.", sub: "A goal, a date, and a track that shows how close it is." },
   { file: "2-close", shot: "close", title: "Close the milestone, keep the board clean.", sub: "Done work is archived. Unfinished work goes to the backlog." },
   { file: "3-plan", shot: "planning", title: "Plan the next milestone.", sub: "A ranked backlog on one side, the plan on the other." },
   { file: "4-insights", shot: "insights", title: "Plan from your own history.", sub: "Landfall Pro turns closed milestones into planning guidance." },

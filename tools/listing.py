@@ -12,7 +12,7 @@ OUT = Path(__file__).resolve().parent.parent / "store" / "listing.txt"
 BUNDLE_ID = "com.monkiato.landfall"
 PRODUCTS = {"monthly": "com.monkiato.landfall.pro.monthly", "yearly": "com.monkiato.landfall.pro.yearly"}
 
-DESCRIPTION = """Landfall is a task manager for small teams, built around one idea: a project has one active milestone, with one goal and one date, and the board shows only that.
+DESCRIPTION = """Landfall is task management for teams that plan in milestones. Each project works toward its current milestone: a goal, a date, and a track that shows how close it is. What isn't finished moves to the backlog. Run several projects, and their milestones move side by side.
 
 A BOARD THAT SHOWS PROGRESS
 Every task is a row with a bar that grows from the first state toward Done, and the assignee's avatar marks where it stands. Long bars are nearly done, short ones have not started. A goal header keeps the goal, the days left and the progress on screen. States are the team's own: add, rename, recolor and reorder them.
@@ -21,7 +21,7 @@ A CLEAN CLOSE
 Closing a milestone is one short flow: a summary, the unfinished tasks, a confirmation. Done work stays with the milestone in History. Everything unfinished moves to the backlog, or on to the next planned milestone, and each moved task shows how many times it was carried over.
 
 BACKLOG AND PLANNING
-One ranked backlog holds everything not committed to a milestone. The planning view puts the backlog on one side and the next milestone on the other: drag tasks across, or select them and press M.
+Each project has one ranked backlog for everything not committed to a milestone. The planning view puts the backlog on one side and the next milestone on the other: drag tasks across, or select them and press M.
 
 TOGETHER, LIVE
 Sign in with Google, invite people by email or link, and see changes as they happen. Tasks have descriptions, checklists, comments with @mentions and an activity log. A calendar shows milestones and dated tasks, with alerts before a date arrives. Attachments stay in the Google Drive of the person who adds them.
@@ -44,8 +44,8 @@ Privacy Policy: [PRIVACY URL]"""
 # (label, value, limit, unit)
 FIELDS = [
     ("Name", "Landfall", 30, "characters"),
-    ("Subtitle", "Milestones for small teams", 30, "characters"),
-    ("Promotional text", "Plan one milestone at a time: one goal, one date, a board that shows how close you are, and a clean close that sends unfinished work back to the backlog.", 170, "characters"),
+    ("Subtitle", "Plan projects in milestones", 30, "characters"),
+    ("Promotional text", "Each project works toward its current milestone: a goal, a date, and a track that shows how close it is. What isn't finished moves to the backlog.", 170, "characters"),
     ("Description", DESCRIPTION, 4000, "characters"),
     ("Keywords", "tasks,milestones,project,planner,backlog,team,goals,todo,progress,roadmap,deadline,planning,mcp", 100, "bytes"),
     (f"Subscription {PRODUCTS['monthly']}: display name", "Landfall Pro Monthly", 30, "characters"),
@@ -55,7 +55,7 @@ FIELDS = [
 ]
 
 SCREENSHOTS = [
-    ("1-board.png", "One milestone. One goal. One date."),
+    ("1-board.png", "Every project, one goal in sight."),
     ("2-close.png", "Close the milestone, keep the board clean."),
     ("3-plan.png", "Plan the next milestone."),
     ("4-insights.png", "Plan from your own history."),

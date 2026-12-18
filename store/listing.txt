@@ -7,14 +7,14 @@ Replace [TERMS URL] and [PRIVACY URL] before submitting.
 ## Name: 8 of 30 characters
 Landfall
 
-## Subtitle: 26 of 30 characters
-Milestones for small teams
+## Subtitle: 27 of 30 characters
+Plan projects in milestones
 
-## Promotional text: 153 of 170 characters
-Plan one milestone at a time: one goal, one date, a board that shows how close you are, and a clean close that sends unfinished work back to the backlog.
+## Promotional text: 146 of 170 characters
+Each project works toward its current milestone: a goal, a date, and a track that shows how close it is. What isn't finished moves to the backlog.
 
-## Description: 2594 of 4000 characters
-Landfall is a task manager for small teams, built around one idea: a project has one active milestone, with one goal and one date, and the board shows only that.
+## Description: 2719 of 4000 characters
+Landfall is task management for teams that plan in milestones. Each project works toward its current milestone: a goal, a date, and a track that shows how close it is. What isn't finished moves to the backlog. Run several projects, and their milestones move side by side.
 
 A BOARD THAT SHOWS PROGRESS
 Every task is a row with a bar that grows from the first state toward Done, and the assignee's avatar marks where it stands. Long bars are nearly done, short ones have not started. A goal header keeps the goal, the days left and the progress on screen. States are the team's own: add, rename, recolor and reorder them.
@@ -23,7 +23,7 @@ A CLEAN CLOSE
 Closing a milestone is one short flow: a summary, the unfinished tasks, a confirmation. Done work stays with the milestone in History. Everything unfinished moves to the backlog, or on to the next planned milestone, and each moved task shows how many times it was carried over.
 
 BACKLOG AND PLANNING
-One ranked backlog holds everything not committed to a milestone. The planning view puts the backlog on one side and the next milestone on the other: drag tasks across, or select them and press M.
+Each project has one ranked backlog for everything not committed to a milestone. The planning view puts the backlog on one side and the next milestone on the other: drag tasks across, or select them and press M.
 
 TOGETHER, LIVE
 Sign in with Google, invite people by email or link, and see changes as they happen. Tasks have descriptions, checklists, comments with @mentions and an activity log. A calendar shows milestones and dated tasks, with alerts before a date arrives. Attachments stay in the Google Drive of the person who adds them.
@@ -59,7 +59,7 @@ Landfall Pro Yearly
 Landfall Pro for a year, at a lower price
 
 ## Screenshots (store/*.png, 2880x1800, light mode, in this order)
-- 1-board.png: One milestone. One goal. One date.
+- 1-board.png: Every project, one goal in sight.
 - 2-close.png: Close the milestone, keep the board clean.
 - 3-plan.png: Plan the next milestone.
 - 4-insights.png: Plan from your own history.

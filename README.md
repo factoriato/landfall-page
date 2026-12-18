@@ -4,8 +4,8 @@
 
 <h1 align="center">Landfall</h1>
 
-<p align="center"><strong>One milestone at a time.</strong><br>
-A desktop task manager for small teams, built around one active milestone with one goal and one date. The board shows how close the goal is, and closing the milestone sends everything unfinished back to the backlog.</p>
+<p align="center"><strong>Every project, one goal in sight.</strong><br>
+Task management for teams that plan in milestones. Each project works toward its current milestone: a goal, a date, and a track that shows how close it is. What isn't finished moves to the backlog.</p>
 
 <p align="center">
   <a href="https://monkiato.github.io/landfall-site/"><strong>Website</strong></a>
@@ -25,10 +25,10 @@ A desktop task manager for small teams, built around one active milestone with o
 
 ## What Landfall does
 
-- **One active milestone, one goal.** A project has one active milestone with a name, a one-sentence goal and usually a date. The board shows only its tasks.
+- **One current milestone per project.** Each project works toward its current milestone, with a name, a one-sentence goal and usually a date, and its board shows only that milestone's tasks. Several projects run their milestones side by side.
 - **A progress track, not card columns.** Every task is a row with a bar that grows from the first state toward Done, with the assignee's avatar at its end. States are the team's own.
 - **A clean close.** Closing a milestone keeps the done work with it in History and moves everything unfinished to the backlog, with a "carried over" count on each task.
-- **Backlog and planning.** One ranked backlog, and a planning view with the backlog on one side and the next milestone on the other.
+- **Backlog and planning.** A ranked backlog per project, and a planning view with the backlog on one side and the next milestone on the other.
 - **Together, live.** Google sign-in, invitations by email or link, real-time updates, comments with @mentions, a calendar and due-date alerts. Attachments stay in the Google Drive of the person who adds them.
 
 ### Landfall Pro
