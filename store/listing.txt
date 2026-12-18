@@ -1,0 +1,66 @@
+Landfall — Mac App Store listing draft
+Bundle id: com.monkiato.landfall
+Subscription group: Landfall Pro · products com.monkiato.landfall.pro.monthly ($4.99 per month) and com.monkiato.landfall.pro.yearly ($49.99 per year), per person
+Limits from App Store Connect help (checked December 2026). Counts below are computed by tools/listing.py.
+Replace [TERMS URL] and [PRIVACY URL] before submitting.
+
+## Name: 8 of 30 characters
+Landfall
+
+## Subtitle: 26 of 30 characters
+Milestones for small teams
+
+## Promotional text: 153 of 170 characters
+Plan one milestone at a time: one goal, one date, a board that shows how close you are, and a clean close that sends unfinished work back to the backlog.
+
+## Description: 2594 of 4000 characters
+Landfall is a task manager for small teams, built around one idea: a project has one active milestone, with one goal and one date, and the board shows only that.
+
+A BOARD THAT SHOWS PROGRESS
+Every task is a row with a bar that grows from the first state toward Done, and the assignee's avatar marks where it stands. Long bars are nearly done, short ones have not started. A goal header keeps the goal, the days left and the progress on screen. States are the team's own: add, rename, recolor and reorder them.
+
+A CLEAN CLOSE
+Closing a milestone is one short flow: a summary, the unfinished tasks, a confirmation. Done work stays with the milestone in History. Everything unfinished moves to the backlog, or on to the next planned milestone, and each moved task shows how many times it was carried over.
+
+BACKLOG AND PLANNING
+One ranked backlog holds everything not committed to a milestone. The planning view puts the backlog on one side and the next milestone on the other: drag tasks across, or select them and press M.
+
+TOGETHER, LIVE
+Sign in with Google, invite people by email or link, and see changes as they happen. Tasks have descriptions, checklists, comments with @mentions and an activity log. A calendar shows milestones and dated tasks, with alerts before a date arrives. Attachments stay in the Google Drive of the person who adds them.
+
+LANDFALL PRO
+- Planning insights: how many tasks the team usually finishes, how much work rolls over and how much is added mid-milestone, written as plain sentences.
+- Team pace and workload: what each person was given and finished, compared only with their own usual, with a planning suggestion for every number.
+- Integrations: Slack, Google Calendar and GitHub.
+- A local agent API (MCP), so your own AI agent can read projects and keep tasks up to date. It runs only on your Mac and works with tokens you create.
+- Unlimited projects and the full history of closed milestones.
+
+The free plan includes the whole milestone loop: milestones, the progress track, the close flow, the backlog, planning, the calendar and real-time collaboration, for up to 2 active projects you own and the last 3 closed milestones. When Pro ends, nothing is deleted.
+
+SUBSCRIPTION
+Landfall Pro is an auto-renewing subscription, billed monthly or yearly per person. Payment is charged to your Apple Account at confirmation of purchase. The subscription renews automatically unless it is cancelled at least 24 hours before the end of the current period. Manage or cancel it in your Apple Account settings.
+
+Terms of Use: [TERMS URL]
+Privacy Policy: [PRIVACY URL]
+
+## Keywords: 95 of 100 bytes
+tasks,milestones,project,planner,backlog,team,goals,todo,progress,roadmap,deadline,planning,mcp
+
+## Subscription com.monkiato.landfall.pro.monthly: display name: 20 of 30 characters
+Landfall Pro Monthly
+
+## Subscription com.monkiato.landfall.pro.monthly: description: 40 of 45 characters
+Insights, integrations and the agent API
+
+## Subscription com.monkiato.landfall.pro.yearly: display name: 19 of 30 characters
+Landfall Pro Yearly
+
+## Subscription com.monkiato.landfall.pro.yearly: description: 41 of 45 characters
+Landfall Pro for a year, at a lower price
+
+## Screenshots (store/*.png, 2880x1800, light mode, in this order)
+- 1-board.png: One milestone. One goal. One date.
+- 2-close.png: Close the milestone, keep the board clean.
+- 3-plan.png: Plan the next milestone.
+- 4-insights.png: Plan from your own history.
+- 5-together.png: Work together, live.
