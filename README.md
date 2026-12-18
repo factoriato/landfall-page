@@ -8,7 +8,7 @@
 A desktop task manager for small teams, built around one active milestone with one goal and one date. The board shows how close the goal is, and closing the milestone sends everything unfinished back to the backlog.</p>
 
 <p align="center">
-  <a href="https://monkiato.github.io/landfall-page/"><strong>Website</strong></a>
+  <a href="https://monkiato.github.io/landfall-site/"><strong>Website</strong></a>
 </p>
 
 ---
@@ -64,6 +64,6 @@ Pro is an auto-renewing subscription sold through the Mac App Store. The final p
 
 ## About this repository
 
-This repository hosts Landfall's public website ([monkiato.github.io/landfall-page](https://monkiato.github.io/landfall-page/)), deployed with GitHub Pages. Only the page itself is published (`index.html`, `styles.css`, `main.js` and `assets/`, collected by `tools/build_site.sh`). The app itself is developed in a separate repository. The screenshots show the app's built-in demo project; `tools/` holds the scripts that capture and prepare them.
+This repository hosts Landfall's public website ([monkiato.github.io/landfall-site](https://monkiato.github.io/landfall-site/)), deployed with GitHub Pages. Only the page itself is published (`index.html`, `styles.css`, `main.js` and `assets/`, collected by `tools/build_site.sh`). The app itself is developed in a separate repository. The screenshots show the app's built-in demo project; `tools/` holds the scripts that capture and prepare them.
 
 © 2026 Monkiato. All rights reserved.
