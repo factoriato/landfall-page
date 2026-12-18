@@ -1,4 +1,8 @@
-"""Builds the site's images from the raw captures (tools/shots.mjs) and the app icon (tools/source/app-icon.png).
+"""Builds the site's images from the raw captures (tools/shots.mjs) and the app icon.
+
+Icon sources (exported from the icon project, see tools/source/README.md):
+  tools/source/app-icon.png  the macOS icon (1024, rounded square on the icon grid with its shadow)
+  tools/source/app-mark.png  the same mark as a flat tile with no margin or shadow, for favicons
 
     python3 tools/build_images.py          # needs Pillow with WebP support
 
@@ -70,10 +74,11 @@ def icons() -> None:
     src = Image.open(ROOT / "tools" / "source" / "app-icon.png").convert("RGBA")
     # The 512 icon keeps the macOS icon grid (the rounded square inside a transparent margin), as on Heft's site.
     clean(src.resize((512, 512), Image.LANCZOS)).save(ICONS / "icon-512.webp", "WEBP", quality=90, method=6)
-    # Small icons: the rounded square alone, with a thin margin.
-    square = src.crop(src.getbbox())
+    # Small icons: the flat tile (no shadow, no macOS margin), with a thin margin.
+    square = Image.open(ROOT / "tools" / "source" / "app-mark.png").convert("RGBA")
     for size, margin, name in ((32, 3, "favicon-32.png"), (64, 6, "favicon-64.png"), (180, 17, "apple-touch-icon.png")):
-        canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        # iOS masks the apple-touch icon itself and fills transparent corners, so that one gets the tile's color behind it.
+        canvas = Image.new("RGBA", (size, size), (245, 241, 232, 255) if size == 180 else (0, 0, 0, 0))
         inner = size - 2 * margin
         canvas.paste(square.resize((inner, inner), Image.LANCZOS), (margin, margin))
         clean(canvas).save(ICONS / name, "PNG", optimize=True)

@@ -20,6 +20,9 @@
   --accent-ink: #ffffff;
   --accent-soft: #eef1ff;
   --accent-text: #3d57e6;
+  /* The app icon's vermilion, used sparingly (the hero's status dot) to tie the page to the icon. */
+  --brand: #e5432d;
+  --brand-soft: rgba(229, 67, 45, 0.14);
   --btn-bg: #435ef2;
   --btn-bg-hover: #3a54e6;
 
@@ -71,6 +74,8 @@
     --accent-ink: #ffffff;
     --accent-soft: rgba(109, 133, 255, 0.14);
     --accent-text: #8fa1ff;
+    --brand: #ff5b3f;
+    --brand-soft: rgba(255, 91, 63, 0.2);
     --btn-bg: #435ef2;
     --btn-bg-hover: #3a54e6;
 
@@ -363,8 +368,8 @@ code {
 .eyebrow .dot {
   width: 7px; height: 7px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
 }
 
 .hero h1 {
