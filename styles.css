@@ -771,7 +771,7 @@ code {
 .shot-card h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
 .shot-card p { margin-top: 8px; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
 
-/* Pro: integrations and the agent API */
+/* Team plan: integrations and the agent API */
 .subhead {
   margin: 112px auto 40px;
   max-width: 720px;
@@ -835,7 +835,9 @@ kbd {
 .code .k { color: var(--accent-text); }
 .code-note { padding: 0 22px 20px; color: var(--muted); font-size: 14px; }
 
-/* Free vs Pro */
+/* Free vs Team */
+#pricing .facts { margin-bottom: 56px; }
+
 .table-wrap {
   max-width: 880px;
   margin: 0 auto 56px;

@@ -13,9 +13,9 @@ Task management for teams that plan in milestones. Each project works toward its
 
 ---
 
-> ### 🚧 In development, coming soon to the Mac App Store
-> Landfall isn't available for download yet. The first release is being prepared for the **Mac App Store**. Windows and Linux versions will follow later.
-> This page will link to the App Store as soon as Landfall is published.
+> ### 🚧 In development
+> Landfall isn't available yet. The first release is being prepared for the **web, Mac, Windows and Linux**.
+> This page will link to it as soon as Landfall is published.
 
 ---
 
@@ -31,36 +31,39 @@ Task management for teams that plan in milestones. Each project works toward its
 - **Backlog and planning.** A ranked backlog per project, and a planning view with the backlog on one side and the next milestone on the other.
 - **Together, live.** Google sign-in, invitations by email or link, real-time updates, comments with @mentions, a calendar and due-date alerts. Attachments stay in the Google Drive of the person who adds them.
 
-### Landfall Pro
+### One price for the whole team
 
-| | Free | Pro |
+Landfall never charges per person: the person who owns the projects pays once, and everyone in them gets the Team features. Your team is everyone in the projects you own, each person counted once.
+
+| | Free | Team |
 |---|:---:|:---:|
+| People in your team | 10 | 25 |
+| Price per extra person | $0 | $0 |
 | Milestones, progress track and the close flow | ✓ | ✓ |
 | Backlog, planning and calendar | ✓ | ✓ |
 | Real-time collaboration, comments and mentions | ✓ | ✓ |
-| Attachments kept in your Google Drive | ✓ | ✓ |
+| Attachments of any size, kept in your Google Drive | ✓ | ✓ |
 | Active projects you own | 2 | Unlimited |
 | History of closed milestones | Last 3 | Full |
 | **Planning insights** from closed milestones | | ✓ |
 | **Team pace and workload**, about the plan rather than the people | | ✓ |
 | **Integrations:** Slack, Google Calendar, GitHub | | ✓ |
 | **Local agent API (MCP)** for your own AI agent | | ✓ |
-| **Price** | Free | **$4.99 / month or $49.99 / year**, per person |
+| **Price** | Free | **$59 / year or $6 / month**, for the whole team |
 
-Pro is an auto-renewing subscription sold through the Mac App Store. The final price is set in the App Store and may vary by country. When Pro ends, nothing is deleted: Pro features pause and the data stays readable.
+Buy the Team plan on the web (checkout by Paddle) or in the Mac App Store. Prices are in US dollars; sales tax or VAT is worked out at checkout where it applies. When the plan ends, nothing is deleted and nobody is removed: Team features pause and the data stays readable. A plan for larger teams comes later.
 
 ## Screenshots
 
 | Close a milestone | Plan the next one |
 |---|---|
 | ![Close milestone dialog](assets/screens/close-crop.png) | ![Planning view](assets/screens/planning-crop.png) |
-| **Insights (Pro)** | **Team pace and workload (Pro)** |
+| **Insights (Team)** | **Team pace and workload (Team)** |
 | ![Insights](assets/screens/insights-crop.png) | ![Team](assets/screens/team-crop.png) |
 
 ## Status and platforms
 
-- **macOS:** in development, coming soon to the Mac App Store.
-- **Windows and Linux:** planned for later.
+- **Web, macOS, Windows and Linux:** in development, coming together. The Mac version will also be in the Mac App Store.
 
 ## About this repository
 
