@@ -14,9 +14,6 @@
 // four fictional members. Before any capture, prepare() adjusts that throwaway copy:
 //   - One seeded task title names another product. It is renamed through the app's task panel, like a person would;
 //     that edit also makes the demo save its data to localStorage.
-//   - The app has not been renamed to Landfall yet: the saved demo data is rewritten so the project is "Landfall Desktop"
-//     with the key LND, and the previous product name becomes "Landfall" in every title, goal and note. Then the page
-//     reloads. Remove this rewrite (PREVIOUS_NAME and renameProduct) once the app itself says Landfall.
 // Every capture is checked: it fails if the previous name appears anywhere in the page's text. Window 1300x820 CSS px at device scale factor 2.
 // The page gets the app's own "tauri" class, so it lays out like the desktop window (room for the traffic lights,
 // which the site draws in CSS). Writes <name>-<light|dark>.png plus manifest.json with crop rectangles in CSS px.
@@ -39,9 +36,7 @@ const W = 1300;
 const H = 820;
 // The app's previous name, written in two parts so this repository never contains it.
 const PREVIOUS_NAME = ["Ca", "irn"].join("");
-const STORAGE_KEY = `${PREVIOUS_NAME.toLowerCase()}.local.v1`; // the local demo's localStorage key in the app
-const SEEDED_KEY = "CRN"; // the demo project's task key in the app's seed
-const KEY = "LND";
+const KEY = "LND"; // the demo project's task key in the app's seed
 
 // The board remembers its grouping per project, so the grouped shot runs last.
 // Crop helpers, evaluated in the page. They return {x, y, w, h} in CSS px.
@@ -173,43 +168,22 @@ async function capture(shot, theme) {
 
 /** Renames the seeded task that names another product, through the task panel, as a person would. */
 async function renameTask() {
-  await send("Page.navigate", { url: `${base}/#/backlog?task=${SEEDED_KEY}-109` });
+  await send("Page.navigate", { url: `${base}/#/backlog?task=${KEY}-109` });
   await sleep(1200);
   if (!(await waitFor(".tk-panel textarea.tk-title"))) throw new Error("prepare: the task panel did not open");
   const title = await evaluate(`(() => { const t = document.querySelector(".tk-panel textarea.tk-title"); t.focus(); t.select(); return t.value; })()`);
-  if (!/Trello/.test(title)) throw new Error(`prepare: unexpected task ${SEEDED_KEY}-109: ${title}`);
+  if (!/Trello/.test(title)) throw new Error(`prepare: unexpected task ${KEY}-109: ${title}`);
   await send("Input.insertText", { text: "Import boards from a CSV file" });
   for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
   await sleep(800);
 }
 
-/** Rewrites the saved demo data for the new product name (see the header). Remove once the app is renamed. */
-async function renameProduct() {
-  const changed = await evaluate(`(() => {
-    const raw = localStorage.getItem(${JSON.stringify(STORAGE_KEY)});
-    if (!raw) return "nothing saved";
-    const data = JSON.parse(raw);
-    const swap = (v) => typeof v === "string" ? v.split(${JSON.stringify(PREVIOUS_NAME)}).join("Landfall") : Array.isArray(v) ? v.map(swap) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swap(x)])) : v;
-    const next = swap(data);
-    for (const p of Object.values(next.projects)) {
-      const project = p.project ?? p;
-      if (project.key === ${JSON.stringify(SEEDED_KEY)}) project.key = ${JSON.stringify(KEY)};
-    }
-    localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, JSON.stringify(next));
-    return "ok";
-  })()`);
-  if (changed !== "ok") throw new Error(`prepare: ${changed}`);
-  await send("Page.navigate", { url: "about:blank" });
-  await sleep(150);
+async function prepare() {
+  await renameTask();
   await send("Page.navigate", { url: `${base}/#/board` });
   await sleep(1500);
   const name = await evaluate(`document.querySelector(".side .proj b")?.textContent`);
-  if (name !== "Landfall Desktop") throw new Error(`prepare: the project is still called ${name}`);
-}
-
-async function prepare() {
-  await renameTask();
-  await renameProduct();
+  if (name !== "Landfall Desktop") throw new Error(`prepare: unexpected demo project ${name}`);
   console.log("prepared the demo data");
 }
 
