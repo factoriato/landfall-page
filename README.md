@@ -8,14 +8,13 @@
 Task management for teams that plan in milestones. Each project works toward its current milestone: a goal, a date, and a track that shows how close it is. What isn't finished moves to the backlog.</p>
 
 <p align="center">
-  <a href="https://factoriato.github.io/landfall-page/"><strong>Website</strong></a>
+  <a href="https://factoriato.com/landfall/"><strong>Website</strong></a>
 </p>
 
 ---
 
-> ### 🚧 In development
-> Landfall isn't available yet. The first release is being prepared for the **web, Mac, Windows and Linux**.
-> This page will link to it as soon as Landfall is published.
+> ### ⬇️ [Download Landfall for Mac](https://github.com/factoriato/landfall-page/releases/latest/download/Landfall.dmg) · [Open in your browser](https://landfall.factoriato.com/)
+> Free for teams up to 10. The Mac app needs macOS 13 or later (Apple Silicon and Intel) and isn't notarized by Apple yet: the first time you open it, allow it in **System Settings › Privacy & Security › Open Anyway**. Windows and Linux come later.
 
 ---
 
@@ -51,7 +50,7 @@ Landfall never charges per person: the person who owns the projects pays once, a
 | **Local agent API (MCP)** for your own AI agent | | ✓ |
 | **Price** | Free | **$59 / year or $6 / month**, for the whole team |
 
-Buy the Team plan on the web (checkout by Paddle) or in the Mac App Store. Prices are in US dollars; sales tax or VAT is worked out at checkout where it applies. When the plan ends, nothing is deleted and nobody is removed: Team features pause and the data stays readable. A plan for larger teams comes later.
+The project owner buys the Team plan in Landfall under Settings › Plan (checkout by Paddle). Prices are in US dollars; sales tax or VAT is worked out at checkout where it applies. When the plan ends, nothing is deleted and nobody is removed: Team features pause and the data stays readable. A plan for larger teams comes later.
 
 ## Screenshots
 
@@ -63,10 +62,12 @@ Buy the Team plan on the web (checkout by Paddle) or in the Mac App Store. Price
 
 ## Status and platforms
 
-- **Web, macOS, Windows and Linux:** in development, coming together. The Mac version will also be in the Mac App Store.
+- **Web:** [landfall.factoriato.com](https://landfall.factoriato.com/).
+- **macOS:** 13 or later, Apple Silicon and Intel ([download](https://github.com/factoriato/landfall-page/releases/latest/download/Landfall.dmg)).
+- **Windows and Linux:** later.
 
 ## About this repository
 
-This repository hosts Landfall's public website ([factoriato.github.io/landfall-page](https://factoriato.github.io/landfall-page/)), deployed with GitHub Pages. Only the page itself is published (`index.html`, `styles.css`, `main.js` and `assets/`, collected by `tools/build_site.sh`). The app itself is developed in a separate repository. The screenshots show the app's built-in demo project; `tools/` holds the scripts that capture and prepare them.
+This repository hosts Landfall's public website, served at [factoriato.com/landfall](https://factoriato.com/landfall/) (the factoriato.com server's deploy script copies the files collected by `tools/build_site.sh` into its site) and also published by GitHub Pages, whose copy redirects to factoriato.com. Only the page itself is published (`index.html`, `styles.css`, `main.js`, `assets/` and `download/`). The desktop app's releases (the DMG and the auto-update files) are published as [releases of this repository](https://github.com/factoriato/landfall-page/releases) so they can be downloaded publicly. The app itself is developed in a separate repository. The screenshots show the app's built-in demo project; `tools/` holds the scripts that capture and prepare them.
 
-© 2026 Monkiato. All rights reserved.
+© 2026 Factoriato. All rights reserved.

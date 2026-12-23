@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Landfall — Task management for teams that plan in milestones</title>
   <meta name="description" content="Landfall is task management for teams that plan in milestones. Each project works toward its current milestone: a goal, a date, and a progress track instead of card columns. Free for teams up to 10; one flat price for the whole team, never per person.">
-  <link rel="canonical" href="https://factoriato.github.io/landfall-page/">
+  <link rel="canonical" href="https://factoriato.com/landfall/">
+  <script>if (location.hostname === "factoriato.github.io") location.replace("https://factoriato.com/landfall/" + location.search + location.hash);</script>
 
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)">
@@ -15,15 +16,15 @@
   <meta property="og:site_name" content="Landfall">
   <meta property="og:title" content="Landfall — Every project, one goal in sight">
   <meta property="og:description" content="Task management for teams that plan in milestones. Each project works toward its current milestone: a goal, a date, and a track that shows how close it is. What isn't finished moves to the backlog.">
-  <meta property="og:url" content="https://factoriato.github.io/landfall-page/">
-  <meta property="og:image" content="https://factoriato.github.io/landfall-page/assets/og-image.png">
+  <meta property="og:url" content="https://factoriato.com/landfall/">
+  <meta property="og:image" content="https://factoriato.com/landfall/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Landfall app icon next to a project board: the current milestone's goal on top and a progress bar for each task">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Landfall — Every project, one goal in sight">
   <meta name="twitter:description" content="Task management for teams that plan in milestones.">
-  <meta name="twitter:image" content="https://factoriato.github.io/landfall-page/assets/og-image.png">
+  <meta name="twitter:image" content="https://factoriato.com/landfall/assets/og-image.png">
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
@@ -55,6 +56,7 @@
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
+        <a class="btn btn-primary btn-sm" href="/landfall/download/">Download</a>
       </nav>
     </div>
   </header>
@@ -67,15 +69,13 @@
         <h1 class="reveal" id="hero-title">Every project, one goal in&nbsp;sight.</h1>
         <p class="lede reveal">Each project works toward its current milestone: a goal, a date, and a track that shows how close it is. What isn&rsquo;t finished moves to the backlog.</p>
         <div class="cta-row reveal">
-          <p class="status">
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Coming soon to the web, Mac, Windows and Linux
-          </p>
-          <a class="btn btn-ghost btn-lg" href="#how">See how it works
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a class="btn btn-primary btn-lg" href="/landfall/download/">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.28-3.52ZM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.55 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.57-1.22Z" fill="currentColor"/></svg>
+            Download for Mac
           </a>
+          <a class="btn btn-ghost btn-lg" href="https://landfall.factoriato.com/">Open in your browser</a>
         </div>
-        <p class="fineprint reveal">In development · Free for teams up to 10 · Team plan $59 a year for up to 25 people, <strong>not per person</strong></p>
+        <p class="fineprint reveal">Free for teams up to 10 · Team plan $59 a year for up to 25 people, <strong>not per person</strong> · Web and macOS 13+ · <span class="muted">Windows and Linux later</span></p>
       </div>
 
       <div class="container hero-shot reveal">
@@ -445,7 +445,7 @@
               <li>Real-time collaboration and Drive attachments</li>
               <li>2 active projects you own, last 3 closed milestones</li>
             </ul>
-            <span class="btn btn-ghost btn-block is-disabled" aria-disabled="true">Coming soon</span>
+            <a class="btn btn-ghost btn-block" href="https://landfall.factoriato.com/">Start free in your browser</a>
           </div>
           <div class="plan-card is-pro reveal">
             <div class="plan-top">
@@ -463,10 +463,10 @@
               <li>Local agent API (MCP)</li>
               <li>Full milestone history</li>
             </ul>
-            <span class="btn btn-primary btn-block is-disabled" aria-disabled="true">Coming soon</span>
+            <a class="btn btn-primary btn-block" href="https://landfall.factoriato.com/">Start free, upgrade in the app</a>
           </div>
         </div>
-        <p class="price-note reveal">Prices in US dollars; sales tax or VAT is worked out at checkout where it applies. Buy on the web (checkout by Paddle) or in the Mac App Store, where local prices may vary. A plan for larger teams, with unlimited people and a page to share progress with clients, comes later.</p>
+        <p class="price-note reveal">Prices in US dollars; the checkout shows them in your currency and adds tax where it applies. The project owner upgrades in Landfall under <strong>Settings › Plan</strong>, on the web or in the desktop app. Sold by Factoriato through Paddle, our reseller and Merchant of Record: see the <a href="https://factoriato.com/terms/">Terms</a>, <a href="https://factoriato.com/privacy/">Privacy Policy</a> and <a href="https://factoriato.com/refunds/">Refund Policy</a>. A plan for larger teams, with unlimited people and a page to share progress with clients, comes later.</p>
       </div>
     </section>
 
@@ -513,13 +513,25 @@
           <details>
             <summary>When can I get Landfall?</summary>
             <div class="faq-body">
-              <p>Landfall is in development and not available yet. The first release is being prepared for the web, Mac, Windows and Linux, and this page will link to it once it is published.</p>
+              <p>Now. <a href="https://landfall.factoriato.com/">Open Landfall in your browser</a> or <a href="/landfall/download/">download it for Mac</a> (macOS 13 or later, Apple Silicon and Intel). Sign in with Google and create your first project; it&rsquo;s free for teams up to 10.</p>
             </div>
           </details>
           <details>
             <summary>Which platforms does it run on?</summary>
             <div class="faq-body">
-              <p>In the browser, and as a desktop app for Mac, Windows and Linux. Teammates can join from any of them with the same invite link; nobody needs a particular computer.</p>
+              <p>In the browser, and as a desktop app for Mac. Windows and Linux apps come later; until then the browser works on any computer. Teammates can join from any of them with the same invite link.</p>
+            </div>
+          </details>
+          <details>
+            <summary>macOS says it can&rsquo;t verify Landfall. What do I do?</summary>
+            <div class="faq-body">
+              <p>Landfall isn&rsquo;t notarized by Apple yet, so macOS asks you to confirm the first launch once:</p>
+              <ol class="buy-steps">
+                <li>Open Landfall. When macOS says it can&rsquo;t verify it, click <strong>Done</strong>.</li>
+                <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to <strong>Security</strong>, and click <strong>Open Anyway</strong> next to &ldquo;Landfall was blocked&rdquo;.</li>
+                <li>Confirm with your password or Touch ID, then click <strong>Open Anyway</strong>.</li>
+              </ol>
+              <p>On macOS 13 and 14 you can also Control-click Landfall in Applications and choose <strong>Open</strong>. You only do this once; Landfall&rsquo;s own updates don&rsquo;t ask again.</p>
             </div>
           </details>
           <details>
@@ -557,7 +569,7 @@
           <details>
             <summary>How is the Team plan billed?</summary>
             <div class="faq-body">
-              <p>$59 per year or $6 per month, for the whole team. Buy it on the web, or in the Mac App Store app. Cancel any time; the plan stays on until the end of the period you paid for.</p>
+              <p>$59 per year or $6 per month, for the whole team. The project owner buys it in Landfall under <strong>Settings › Plan</strong>; Paddle handles the payment and the receipts. Cancel any time; the plan stays on until the end of the period you paid for.</p>
             </div>
           </details>
         </div>
@@ -570,9 +582,10 @@
         <div class="cta-card reveal">
           <img src="assets/icons/icon-512.webp" alt="" width="96" height="96" loading="lazy">
           <h2 id="cta-title">Make landfall on every milestone.</h2>
-          <p>Coming soon to the web, Mac, Windows and Linux. Free for teams up to 10; one price for the whole team after that.</p>
+          <p>In your browser or on your Mac. Free for teams up to 10; one price for the whole team after that.</p>
           <div class="cta-row">
-            <span class="btn btn-ghost btn-lg is-disabled" aria-disabled="true">Coming soon</span>
+            <a class="btn btn-primary btn-lg" href="/landfall/download/">Download for Mac</a>
+            <a class="btn btn-ghost btn-lg" href="https://landfall.factoriato.com/">Open in your browser</a>
           </div>
         </div>
       </div>
@@ -586,7 +599,7 @@
         <img src="assets/icons/favicon-64.png" alt="" width="24" height="24">
         <span>Landfall</span>
       </a>
-      <p class="muted">© 2026 Monkiato</p>
+      <p class="muted">© 2026 Factoriato</p>
       <ul class="footer-links">
         <li><a href="#how">How it works</a></li>
         <li><a href="#team">Team plan</a></li>
