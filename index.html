@@ -278,12 +278,12 @@
             </ul>
           </div>
           <figure class="code reveal">
-            <figcaption><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Connect an MCP client</span></figcaption>
-<pre tabindex="0" aria-label="Example: adding Landfall to an MCP client from the terminal"><code><span class="c"># Settings › Agents › New token, then:</span>
-<span class="k">claude</span> mcp add --transport http landfall \
-  http://127.0.0.1:47800/mcp \
-  --header "Authorization: Bearer &lt;token&gt;"</code></pre>
-            <p class="code-note">Any MCP client works: Streamable HTTP at <code>127.0.0.1:47800/mcp</code> with a bearer token.</p>
+            <figcaption><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Connect any MCP client</span></figcaption>
+<pre tabindex="0" aria-label="The settings any MCP client needs to connect to Landfall"><code><span class="c"># Settings › Agents › New token, then in your MCP client:</span>
+<span class="k">Type</span>     HTTP
+<span class="k">URL</span>      http://127.0.0.1:47800/mcp
+<span class="k">Header</span>   Authorization: Bearer &lt;token&gt;</code></pre>
+            <p class="code-note">Works with any MCP client on your computer, such as AI coding assistants and editors. Landfall shows the setup for common clients when you create a token.</p>
           </figure>
         </div>
       </div>
