@@ -5,7 +5,7 @@
 <h1 align="center">Landfall</h1>
 
 <p align="center"><strong>Every project, one goal in sight.</strong><br>
-Task management for teams that plan in milestones. Everyone sees what each project is delivering, and how close it is.</p>
+Milestone-based task management for teams: clear goals, firm dates and real-time progress across every project.</p>
 
 <p align="center">
   <a href="https://factoriato.com/landfall/"><strong>Website</strong></a>
