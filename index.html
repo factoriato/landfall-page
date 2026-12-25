@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Landfall — Task management for teams that plan in milestones</title>
-  <meta name="description" content="Landfall is task management for teams that plan in milestones. Free for teams up to 10 people with no time limit, every view included, attachments kept in your own Google Drive. Bigger teams pay one price, never per person.">
+  <meta name="description" content="Landfall is task management for teams that plan in milestones. Free for teams up to 10 people with no time limit, every view included, attachments kept in your own Google Drive. Bigger teams pay one price, never per person. In the browser and on Mac, Windows and Linux.">
   <link rel="canonical" href="https://factoriato.com/landfall/">
   <script>if (location.hostname === "factoriato.github.io") location.replace("https://factoriato.com/landfall/" + location.search + location.hash);</script>
 
@@ -31,6 +31,22 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/screens/board.webp" type="image/webp" media="(prefers-color-scheme: light)">
   <link rel="preload" as="image" href="assets/screens/board-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Landfall",
+    "url": "https://factoriato.com/landfall/",
+    "description": "Task management for teams that plan in milestones. Free for teams up to 10; bigger teams pay one price, never per person.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, macOS 13 or later, Windows 10, Windows 11, Linux",
+    "downloadUrl": "https://factoriato.com/landfall/download/",
+    "image": "https://factoriato.com/landfall/assets/og-image.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free for teams up to 10 people" },
+    "publisher": { "@type": "Organization", "name": "Factoriato", "url": "https://factoriato.com/" }
+  }
+  </script>
 
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -68,21 +84,25 @@
         <h1 class="reveal" id="hero-title">Every project, one goal in&nbsp;sight.</h1>
         <p class="lede reveal">Milestone-based task management for teams: clear goals, firm dates and real-time progress across every project.</p>
         <div class="cta-row reveal">
-          <a class="btn btn-primary btn-lg" href="/landfall/download/">
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.28-3.52ZM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.55 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.57-1.22Z" fill="currentColor"/></svg>
-            Download for Mac
+          <!-- main.js names the visitor's OS ("Download for Windows") and links to its section of the download page. -->
+          <a class="btn btn-primary btn-lg" href="/landfall/download/" data-download>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Download</span>
           </a>
           <a class="btn btn-ghost btn-lg" href="https://landfall.factoriato.com/">Open in your browser</a>
         </div>
-        <!-- Platforms are named here, in the FAQ ("When can I get Landfall?", "Which platforms…"), the closing call to action
-             and download/index.html. Update all of them when the Windows and Linux builds ship. -->
-        <p class="fineprint reveal">Free to use in the browser and on macOS 13+ · <span class="muted">Windows and Linux soon</span></p>
+        <!-- Platforms are named here, in the meta description and the structured data above, the FAQ ("When can I get
+             Landfall?", "Which platforms…", the first-launch answers), the closing call to action, main.js (download
+             button) and download/index.html (requirements and release asset names), plus README.md. Keep them together.
+             The Windows and Linux links need a release made by the cross-platform scripts/release.sh (with Windows and
+             Linux assets), so publish one before deploying this page. The screenshots are the app's content without
+             any OS window frame, so they stand for every platform. -->
+        <p class="fineprint reveal">Free in the browser and on macOS 13+, Windows 10 and 11, and Linux</p>
       </div>
 
       <div class="container hero-shot reveal">
         <div class="hero-glow" aria-hidden="true"></div>
         <figure class="window">
-          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
           <picture>
             <source srcset="assets/screens/board-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
             <source srcset="assets/screens/board.webp" type="image/webp">
@@ -115,7 +135,7 @@
             </ul>
           </div>
           <figure class="window window-shot feature-media reveal">
-            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Progress track</span></div>
+            <div class="window-bar"><span>Progress track</span></div>
             <picture>
               <source srcset="assets/screens/board-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
               <source srcset="assets/screens/board-crop.webp" type="image/webp">
@@ -179,7 +199,7 @@
             <p>Attach files of any size, on any plan. Each file is stored in the Google Drive of the person who adds it; Landfall keeps a link, not the file. Landfall sets no size limit of its own, and your files stay where you already keep them.</p>
           </div>
           <figure class="window window-shot window-portrait feature-media reveal">
-            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Task attachments</span></div>
+            <div class="window-bar"><span>Task attachments</span></div>
             <picture>
               <source srcset="assets/screens/attachments-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
               <source srcset="assets/screens/attachments-crop.webp" type="image/webp">
@@ -209,7 +229,7 @@
             <p>Planning insights from your closed milestones: how much the team usually finishes, how much rolls over, how much is added after the start, and which tasks keep being left behind. In plain sentences, with the numbers behind them and a projection for the current milestone.</p>
           </div>
           <figure class="window window-shot feature-media reveal">
-            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Insights · Milestones</span></div>
+            <div class="window-bar"><span>Insights · Milestones</span></div>
             <picture>
               <source srcset="assets/screens/insights-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
               <source srcset="assets/screens/insights-crop.webp" type="image/webp">
@@ -228,7 +248,7 @@
             <p>Team pace and workload show what each person was given and finished, and whether dated tasks held their dates. It is about the plan, not the people: each person is compared only with their own usual, there is no ranking, and every number comes with a planning suggestion.</p>
           </div>
           <figure class="window window-shot feature-media reveal">
-            <div class="window-bar"><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Insights · Team</span></div>
+            <div class="window-bar"><span>Insights · Team</span></div>
             <picture>
               <source srcset="assets/screens/team-crop-dark.webp" type="image/webp" media="(prefers-color-scheme: dark)">
               <source srcset="assets/screens/team-crop.webp" type="image/webp">
@@ -278,7 +298,7 @@
             </ul>
           </div>
           <figure class="code reveal">
-            <figcaption><span class="lights lights-static" aria-hidden="true"><i></i><i></i><i></i></span><span>Connect any MCP client</span></figcaption>
+            <figcaption><span>Connect any MCP client</span></figcaption>
 <pre tabindex="0" aria-label="The settings any MCP client needs to connect to Landfall"><code><span class="c"># Settings › Agents › New token, then in your MCP client:</span>
 <span class="k">Type</span>     HTTP
 <span class="k">URL</span>      http://127.0.0.1:47800/mcp
@@ -425,13 +445,13 @@
           <details>
             <summary>When can I get Landfall?</summary>
             <div class="faq-body">
-              <p>Now. <a href="https://landfall.factoriato.com/">Open Landfall in your browser</a> or <a href="/landfall/download/">download it for Mac</a> (macOS 13 or later, Apple Silicon and Intel). Sign in with Google and create your first project; it&rsquo;s free for teams up to 10.</p>
+              <p>Now. <a href="https://landfall.factoriato.com/">Open Landfall in your browser</a> or <a href="/landfall/download/">download the desktop app</a> for Mac, Windows or Linux. Sign in with Google and create your first project; it&rsquo;s free for teams up to 10.</p>
             </div>
           </details>
           <details>
             <summary>Which platforms does it run on?</summary>
             <div class="faq-body">
-              <p>In the browser, and as a desktop app for Mac. Windows and Linux apps come soon; until then the browser works on any computer. Every plan, the free one included, works on all of them, and teammates join from any of them with the same invite link.</p>
+              <p>In the browser, and as a desktop app for macOS 13 or later (Apple Silicon and Intel), Windows 10 and 11 (64-bit) and Linux (64-bit, with WebKitGTK 4.1: Ubuntu 22.04, Debian 12, Fedora 39 or newer). Every plan, the free one included, works on all of them, and teammates join from any of them with the same invite link. The agent API needs the desktop app.</p>
             </div>
           </details>
           <details>
@@ -444,6 +464,19 @@
                 <li>Confirm with your password or Touch ID, then click <strong>Open Anyway</strong>.</li>
               </ol>
               <p>On macOS 13 and 14 you can also Control-click Landfall in Applications and choose <strong>Open</strong>. You only do this once; Landfall&rsquo;s own updates don&rsquo;t ask again.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Windows says it protected my PC. What do I do?</summary>
+            <div class="faq-body">
+              <p>Landfall&rsquo;s Windows installer isn&rsquo;t code-signed yet, so Microsoft Defender SmartScreen asks you to confirm it once: click <strong>More info</strong>, then <strong>Run anyway</strong>. If your browser warns that the file isn&rsquo;t commonly downloaded, choose <strong>Keep</strong>. Landfall installs for your user without admin rights, and its own updates don&rsquo;t ask again.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do I install it on Linux?</summary>
+            <div class="faq-body">
+              <p>Take the <strong>AppImage</strong> for any distribution: make it executable (<code>chmod +x Landfall-x86_64.AppImage</code>, or Properties › Allow executing) and open it. It updates itself. On Ubuntu it needs <code>libfuse2</code> (<code>libfuse2t64</code> on 24.04).</p>
+              <p>On Debian and Ubuntu you can install the <strong>.deb</strong> instead (<code>sudo apt install ./Landfall-amd64.deb</code>); it doesn&rsquo;t update itself, so install new versions from the download page.</p>
             </div>
           </details>
           <details>
@@ -494,9 +527,9 @@
         <div class="cta-card reveal">
           <img src="assets/icons/icon-512.webp" alt="" width="96" height="96" loading="lazy">
           <h2 id="cta-title">Make landfall on every milestone.</h2>
-          <p>In your browser or on your Mac. Free for teams up to 10; one price for the whole team after that.</p>
+          <p>In your browser or on Mac, Windows and Linux. Free for teams up to 10; one price for the whole team after that.</p>
           <div class="cta-row">
-            <a class="btn btn-primary btn-lg" href="/landfall/download/">Download for Mac</a>
+            <a class="btn btn-primary btn-lg" href="/landfall/download/" data-download><span>Download</span></a>
             <a class="btn btn-ghost btn-lg" href="https://landfall.factoriato.com/">Open in your browser</a>
           </div>
         </div>

@@ -433,33 +433,6 @@ code {
 }
 .window img { width: 100%; }
 
-/* Traffic lights sit over the app's transparent title bar area, like the real window. */
-.lights {
-  position: absolute;
-  z-index: 2;
-  top: 1.75cqw;
-  left: 1.6cqw;
-  display: flex;
-  gap: 0.75cqw;
-}
-.lights i {
-  width: 1.05cqw;
-  height: 1.05cqw;
-  min-width: 6px;
-  min-height: 6px;
-  border-radius: 50%;
-  background: #ff5f57;
-  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
-}
-.lights i:nth-child(2) { background: #febc2e; }
-.lights i:nth-child(3) { background: #28c840; }
-
-.lights-static {
-  position: static;
-  gap: 8px;
-}
-.lights-static i { width: 12px; height: 12px; }
-
 /* ---------- Sections ---------- */
 
 .section { padding: 120px 0; }
@@ -1001,3 +974,14 @@ kbd {
 .buy-steps { margin: 18px 0 0; padding-left: 20px; }
 .buy-steps li + li { margin-top: 6px; }
 .buy-small { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1080px; margin: 40px auto 0; text-align: left; }
+.dl-card { padding: 26px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); }
+.dl-card.is-yours { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.dl-card h3 { margin: 0; }
+.dl-req { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.dl-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.dl-card .buy-steps { font-size: 14px; }
+.dl-card code { overflow-wrap: anywhere; }
+@media (max-width: 880px) {
+  .dl-grid { grid-template-columns: 1fr; max-width: 560px; }
+}

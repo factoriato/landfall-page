@@ -13,8 +13,8 @@ Milestone-based task management for teams: clear goals, firm dates and real-time
 
 ---
 
-> ### ⬇️ [Download Landfall for Mac](https://github.com/factoriato/landfall-page/releases/latest/download/Landfall.dmg) · [Open in your browser](https://landfall.factoriato.com/)
-> Free for teams up to 10. The Mac app needs macOS 13 or later (Apple Silicon and Intel) and isn't notarized by Apple yet: the first time you open it, allow it in **System Settings › Privacy & Security › Open Anyway**. Windows and Linux come later.
+> ### ⬇️ Download for [Mac](https://github.com/factoriato/landfall-page/releases/latest/download/Landfall.dmg) · [Windows](https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-Setup-x64.exe) · [Linux](https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-x86_64.AppImage) · [Open in your browser](https://landfall.factoriato.com/)
+> Free for teams up to 10. The apps aren't signed by Apple or Microsoft yet: the first time you open Landfall, allow it in **System Settings › Privacy & Security › Open Anyway** on a Mac, or click **More info › Run anyway** on Windows. All downloads and the first-launch steps: [factoriato.com/landfall/download](https://factoriato.com/landfall/download/).
 
 ---
 
@@ -66,7 +66,8 @@ The project owner buys the Team plan in Landfall under Settings › Plan (checko
 
 - **Web:** [landfall.factoriato.com](https://landfall.factoriato.com/).
 - **macOS:** 13 or later, Apple Silicon and Intel ([download](https://github.com/factoriato/landfall-page/releases/latest/download/Landfall.dmg)).
-- **Windows and Linux:** later.
+- **Windows:** 10 or 11, 64-bit ([installer](https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-Setup-x64.exe), [.msi](https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-x64.msi)).
+- **Linux:** 64-bit with WebKitGTK 4.1, such as Ubuntu 22.04, Debian 12, Fedora 39 or newer ([AppImage](https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-x86_64.AppImage), updates itself; [.deb](https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-amd64.deb)).
 
 ## About this repository
 

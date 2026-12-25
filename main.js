@@ -1,6 +1,21 @@
-// Landfall website: mobile nav and scroll reveal.
+// Landfall website: mobile nav, scroll reveal, and download buttons named for the visitor's OS.
 (function () {
   "use strict";
+
+  // "Download for Windows" etc., linking to that section of the download page (which starts the download for Mac and
+  // Windows). Phones, tablets and unknown systems keep the plain "Download", which lists every platform.
+  var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  // iPads ask for the desktop site and say "MacIntel"; touch gives them away.
+  var mobile = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgentData && navigator.userAgentData.mobile) ||
+    (/^Mac/.test(platform) && navigator.maxTouchPoints > 1);
+  var os = mobile ? null : /^Win/i.test(platform) ? "windows" : /^Mac/i.test(platform) ? "mac" : /Linux|X11/i.test(platform) ? "linux" : null;
+  var osName = { mac: "Mac", windows: "Windows", linux: "Linux" }[os];
+  if (osName) {
+    document.querySelectorAll("a[data-download]").forEach(function (a) {
+      a.href = "/landfall/download/#" + os;
+      a.querySelector("span").textContent = "Download for " + osName;
+    });
+  }
 
   var nav = document.querySelector(".nav");
   var toggle = document.querySelector(".nav-toggle");
