@@ -4,8 +4,8 @@
 
 <h1 align="center">Landfall</h1>
 
-<p align="center"><strong>Every project, one goal in sight.</strong><br>
-Task management for teams that plan in milestones. Each project works toward its current milestone: a goal, a date, and a track that shows how close it is. What isn't finished moves to the backlog.</p>
+<p align="center"><strong>Task management that never charges per person.</strong><br>
+For teams that plan in milestones. Free for teams up to 10 people, with every view and no time limit. If your team grows past that, one price covers everyone: adding a teammate doesn't change the bill.</p>
 
 <p align="center">
   <a href="https://factoriato.com/landfall/"><strong>Website</strong></a>
@@ -22,13 +22,15 @@ Task management for teams that plan in milestones. Each project works toward its
   <img src="assets/screens/board.png" alt="Landfall's board for the active milestone Beta launch: the goal on top with 9 days left and 14 of 23 tasks done, and one row per task with a bar that grows toward Done" width="900">
 </p>
 
-## What Landfall does
+## Why Landfall
 
-- **One current milestone per project.** Each project works toward its current milestone, with a name, a one-sentence goal and usually a date, and its board shows only that milestone's tasks. Several projects run their milestones side by side.
-- **A progress track, not card columns.** Every task is a row with a bar that grows from the first state toward Done, with the assignee's avatar at its end. States are the team's own.
-- **A clean close.** Closing a milestone keeps the done work with it in History and moves everything unfinished to the backlog, with a "carried over" count on each task.
-- **Backlog and planning.** A ranked backlog per project, and a planning view with the backlog on one side and the next milestone on the other.
-- **Together, live.** Google sign-in, invitations by email or link, real-time updates, comments with @mentions, a calendar and due-date alerts. Attachments stay in the Google Drive of the person who adds them.
+- **Free for teams up to 10, with no time limit.** It isn't a trial: every view, live updates, comments and @mentions for up to 10 people, for as long as you want.
+- **Never per person.** The Team plan covers up to 25 people for one price. Adding a teammate doesn't change the bill.
+- **Every view is free.** The progress track, calendar, backlog and planning come with the free plan.
+- **Your files stay in your own Google Drive.** Attachments of any size are stored in the Drive of the person who adds them; Landfall keeps a link, not the file.
+- **Works with your AI agent (Team).** A local MCP server in the Landfall app lets your own agent keep tasks up to date. It acts as you, and every change is marked "via agent".
+- **Help with the plan (Team).** Planning insights from closed milestones, team pace and workload, and Slack, Google Calendar and GitHub.
+- **Nothing deleted if the plan ends.** Nobody is removed and the data stays readable.
 
 ### One price for the whole team
 
@@ -54,9 +56,9 @@ The project owner buys the Team plan in Landfall under Settings › Plan (checko
 
 ## Screenshots
 
-| Close a milestone | Plan the next one |
+| Planning (free) | Calendar (free) |
 |---|---|
-| ![Close milestone dialog](assets/screens/close-crop.png) | ![Planning view](assets/screens/planning-crop.png) |
+| ![Planning view](assets/screens/planning-crop.png) | ![Calendar](assets/screens/calendar-crop.png) |
 | **Insights (Team)** | **Team pace and workload (Team)** |
 | ![Insights](assets/screens/insights-crop.png) | ![Team](assets/screens/team-crop.png) |
 
