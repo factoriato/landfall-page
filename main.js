@@ -2,18 +2,60 @@
 (function () {
   "use strict";
 
-  // "Download for Windows" etc., linking to that section of the download page (which starts the download for Mac and
-  // Windows). Phones, tablets and unknown systems keep the plain "Download", which lists every platform.
+  // "Download for Windows" etc. downloads the visitor's file at once, with an "Other platforms" menu under it and the
+  // first-launch tip once the download starts. Phones, tablets and unknown systems keep the plain "Download", which
+  // opens the download page. Asset names come from scripts/release.sh in factoriato/landfall (download/index.html too).
+  var RELEASE = "https://github.com/factoriato/landfall-page/releases/latest/download/";
+  var PLATFORMS = {
+    mac: { name: "Mac", files: [["Landfall.dmg", ".dmg · macOS 13+"]],
+      tip: "The first time, macOS can&rsquo;t verify Landfall: click <strong>Done</strong>, then <strong>Open Anyway</strong> in System Settings › Privacy &amp; Security." },
+    windows: { name: "Windows", files: [["Landfall-Setup-x64.exe", ".exe installer"], ["Landfall-x64.msi", ".msi for IT"]],
+      tip: "If Windows says it protected your PC, click <strong>More info</strong>, then <strong>Run anyway</strong>. The installer isn&rsquo;t code-signed yet." },
+    linux: { name: "Linux", files: [["Landfall-x86_64.AppImage", "AppImage"], ["Landfall-amd64.deb", ".deb for Debian, Ubuntu"]],
+      tip: "Make the AppImage executable (Properties › Allow executing), then open it." }
+  };
   var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
   // iPads ask for the desktop site and say "MacIntel"; touch gives them away.
   var mobile = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgentData && navigator.userAgentData.mobile) ||
     (/^Mac/.test(platform) && navigator.maxTouchPoints > 1);
   var os = mobile ? null : /^Win/i.test(platform) ? "windows" : /^Mac/i.test(platform) ? "mac" : /Linux|X11/i.test(platform) ? "linux" : null;
-  var osName = { mac: "Mac", windows: "Windows", linux: "Linux" }[os];
-  if (osName) {
+  if (os) {
     document.querySelectorAll("a[data-download]").forEach(function (a) {
-      a.href = "/landfall/download/#" + os;
-      a.querySelector("span").textContent = "Download for " + osName;
+      var block = a.parentNode.parentNode;
+      var other = block.querySelector("[data-download-other]");
+      var started = block.querySelector("[data-download-started]");
+      var menu = other.querySelector(".dl-menu");
+      Object.keys(PLATFORMS).forEach(function (key) {
+        PLATFORMS[key].files.forEach(function (file, i) {
+          var link = document.createElement("a");
+          link.href = RELEASE + file[0];
+          link.dataset.os = key;
+          link.innerHTML = PLATFORMS[key].name + " <span>" + file[1] + "</span>";
+          if (key === os && !i) link.setAttribute("aria-current", "true");
+          menu.appendChild(link);
+        });
+      });
+      menu.insertAdjacentHTML("beforeend", '<hr><a class="dl-help" href="/landfall/download/">Requirements and install help</a>');
+      other.hidden = false;
+
+      function onDownload(key) {
+        started.innerHTML = "<strong>Downloading Landfall for " + PLATFORMS[key].name + ".</strong> " + PLATFORMS[key].tip +
+          ' <a href="/landfall/download/#' + key + '">Install help</a>';
+        started.hidden = false;
+        other.open = false;
+      }
+      a.href = RELEASE + PLATFORMS[os].files[0][0];
+      a.querySelector("span").textContent = "Download for " + PLATFORMS[os].name;
+      a.addEventListener("click", function () { onDownload(os); });
+      menu.addEventListener("click", function (e) {
+        var link = e.target.closest("a[data-os]");
+        if (link) onDownload(link.dataset.os);
+      });
+    });
+    document.addEventListener("click", function (e) {
+      document.querySelectorAll("[data-download-other][open]").forEach(function (d) {
+        if (!d.contains(e.target)) d.open = false;
+      });
     });
   }
 

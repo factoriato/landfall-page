@@ -968,20 +968,95 @@ kbd {
   .footer-links { margin: 0; flex-wrap: wrap; gap: 16px 20px; }
 }
 
-/* Download page and FAQ steps */
-.buy-done { max-width: 760px; margin: 40px auto 0; padding: 28px; border: 1px solid var(--line-strong, var(--line)); border-radius: 16px; background: var(--surface); }
-.buy-done h3 { margin: 0 0 8px; }
+/* FAQ steps */
 .buy-steps { margin: 18px 0 0; padding-left: 20px; }
 .buy-steps li + li { margin-top: 6px; }
-.buy-small { margin-top: 14px; font-size: 14px; color: var(--muted); }
-.dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1080px; margin: 40px auto 0; text-align: left; }
-.dl-card { padding: 26px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); }
-.dl-card.is-yours { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.dl-card h3 { margin: 0; }
+
+/* Download buttons on the home page: the visitor's file downloads at once; "Other platforms" opens a small menu. */
+.dl-row { display: flex; flex-direction: column; align-items: center; }
+.dl-other { position: relative; margin-top: 14px; font-size: 14px; }
+.dl-other summary {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--ink-2); cursor: pointer; list-style: none; border-radius: 8px; padding: 4px 8px;
+}
+.dl-other summary::-webkit-details-marker { display: none; }
+.dl-other summary::after {
+  content: ""; width: 7px; height: 7px; margin-top: -3px;
+  border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+.dl-other[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.dl-other summary:hover { color: var(--ink); background: var(--tint); }
+.dl-menu {
+  position: absolute; z-index: 20; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  width: 290px; padding: 6px; text-align: left;
+  border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-md);
+}
+.dl-menu a {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 9px 12px; border-radius: 9px; color: var(--ink); font-weight: 550;
+}
+.dl-menu a span { color: var(--muted); font-size: 13px; font-weight: 400; }
+.dl-menu a:hover { background: var(--tint); text-decoration: none; }
+.dl-menu a[aria-current="true"] { color: var(--accent-text); }
+.dl-menu hr { margin: 6px 8px; border: 0; border-top: 1px solid var(--line); }
+.dl-menu .dl-help { color: var(--ink-2); font-weight: 400; }
+.dl-started {
+  max-width: 520px; margin-top: 16px; padding: 12px 16px; text-align: left;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--tint); color: var(--ink-2); font-size: 14px;
+}
+.dl-started strong { color: var(--ink); }
+
+/* Download page */
+.dl-page { padding: 72px 0 96px; }
+.dl-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.dl-head img { width: 80px; height: 80px; margin-bottom: 18px; }
+.dl-head h1 { font-size: clamp(34px, 5vw, 52px); font-weight: 740; letter-spacing: -0.03em; line-height: 1.05; }
+.dl-lede { margin-top: 12px; color: var(--ink-2); font-size: 18px; }
+.dl-tabs {
+  display: flex; width: max-content; max-width: 100%; margin: 36px auto 0; padding: 4px; gap: 2px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--tile);
+}
+.dl-tabs[hidden] { display: none; }
+.dl-tabs button {
+  min-width: 110px; padding: 8px 18px; border: 0; border-radius: 9px; background: transparent;
+  color: var(--ink-2); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.dl-tabs button:hover { color: var(--ink); }
+.dl-tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+.dl-panels { max-width: 760px; margin: 20px auto 0; }
+.dl-panel {
+  padding: 32px; border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: var(--surface); box-shadow: var(--shadow-md);
+}
+.dl-panel + .dl-panel { margin-top: 20px; }
+.dl-js .dl-panel + .dl-panel { margin-top: 0; }
+.dl-panel-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.dl-panel h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.015em; }
 .dl-req { margin-top: 6px; color: var(--muted); font-size: 14px; }
-.dl-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.dl-card .buy-steps { font-size: 14px; }
-.dl-card code { overflow-wrap: anywhere; }
-@media (max-width: 880px) {
-  .dl-grid { grid-template-columns: 1fr; max-width: 560px; }
+.dl-buttons { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.dl-alt-link { color: var(--ink-2); font-size: 13.5px; }
+.dl-steps-title {
+  margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.dl-steps { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.dl-steps li { position: relative; padding-left: 40px; color: var(--ink-2); font-size: 15px; line-height: 1.55; counter-increment: step; }
+.dl-steps li + li { margin-top: 14px; }
+.dl-steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0;
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent-text); font-size: 13px; font-weight: 700;
+}
+.dl-steps strong { color: var(--ink); }
+.dl-steps code, .dl-started code { padding: 1px 6px; border-radius: 6px; background: var(--tile); font-size: 13px; overflow-wrap: anywhere; }
+.dl-note { margin-top: 18px; color: var(--muted); font-size: 13.5px; }
+.dl-foot { max-width: 760px; margin: 28px auto 0; color: var(--muted); font-size: 14px; text-align: center; }
+.dl-foot p + p { margin-top: 10px; }
+@media (max-width: 560px) {
+  .dl-page { padding: 48px 0 64px; }
+  .dl-panel { padding: 24px 20px; }
+  .dl-tabs button { min-width: 0; flex: 1; padding: 8px 12px; }
+  .dl-tabs { width: 100%; }
+  .dl-buttons, .dl-buttons .btn { width: 100%; }
 }

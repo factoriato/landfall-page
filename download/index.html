@@ -26,64 +26,86 @@
   </header>
 
   <main id="main">
-    <section class="section final-cta">
+    <section class="dl-page">
       <div class="container">
-        <div class="cta-card">
-          <img src="../assets/icons/icon-512.webp" alt="" width="96" height="96">
-          <h2 id="dl-title">Download Landfall</h2>
-          <p id="dl-lede">Free for teams up to 10, on Mac, Windows and Linux. Or <a href="https://landfall.factoriato.com/">open it in your browser</a>.</p>
-        </div>
+        <header class="dl-head">
+          <img src="../assets/icons/icon-512.webp" alt="" width="80" height="80">
+          <h1 id="dl-title">Download Landfall</h1>
+          <p class="dl-lede">Free for teams up to 10. Or <a href="https://landfall.factoriato.com/">open it in your browser</a>, nothing to install.</p>
+        </header>
 
         <!-- The newest release's files: scripts/release.sh in factoriato/landfall gives every release these asset names,
-             so /releases/latest/download/<name> always points at the newest one (docs/RELEASING.md there). The script at
-             the end puts the visitor's OS first and starts its download when the link says which (#mac, #windows). -->
-        <div class="dl-grid">
-          <article class="dl-card" id="mac" data-file="https://github.com/factoriato/landfall-page/releases/latest/download/Landfall.dmg">
-            <h3>Mac</h3>
-            <p class="dl-req">macOS 13 or later, Apple Silicon and Intel</p>
-            <div class="dl-buttons">
-              <a class="btn btn-primary" href="https://github.com/factoriato/landfall-page/releases/latest/download/Landfall.dmg">Download Landfall.dmg</a>
+             so /releases/latest/download/<name> always points at the newest one (docs/RELEASING.md there). main.js on
+             the home page links the same files. The script below opens the visitor's OS tab, or the one in the address
+             (#mac, #windows, #linux); without JavaScript every panel shows, one below the other. -->
+        <div class="dl-tabs" role="tablist" aria-label="Platform" hidden>
+          <button type="button" role="tab" id="tab-mac" aria-controls="mac" aria-selected="true">Mac</button>
+          <button type="button" role="tab" id="tab-windows" aria-controls="windows" aria-selected="false" tabindex="-1">Windows</button>
+          <button type="button" role="tab" id="tab-linux" aria-controls="linux" aria-selected="false" tabindex="-1">Linux</button>
+        </div>
+
+        <div class="dl-panels">
+          <article class="dl-panel" id="mac" role="tabpanel" aria-labelledby="tab-mac">
+            <div class="dl-panel-top">
+              <div>
+                <h2>Landfall for Mac</h2>
+                <p class="dl-req">macOS 13 or later · Apple Silicon and Intel</p>
+              </div>
+              <div class="dl-buttons">
+                <a class="btn btn-primary btn-lg" href="https://github.com/factoriato/landfall-page/releases/latest/download/Landfall.dmg">Download for Mac</a>
+              </div>
             </div>
-            <ol class="buy-steps">
+            <h3 class="dl-steps-title">The first time you open it</h3>
+            <ol class="dl-steps">
               <li>Open <strong>Landfall.dmg</strong> and drag <strong>Landfall</strong> to <strong>Applications</strong>.</li>
-              <li>Open Landfall. Landfall isn&rsquo;t notarized by Apple yet, so macOS says it can&rsquo;t verify it the first time: click <strong>Done</strong>.</li>
-              <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to <strong>Security</strong>, and click <strong>Open Anyway</strong> next to &ldquo;Landfall was blocked&rdquo;. Confirm with your password or Touch ID, then click <strong>Open Anyway</strong>.</li>
+              <li>Open Landfall. It isn&rsquo;t notarized by Apple yet, so macOS says it can&rsquo;t verify it: click <strong>Done</strong>.</li>
+              <li>In <strong>System Settings › Privacy &amp; Security</strong>, scroll to <strong>Security</strong> and click <strong>Open Anyway</strong> next to &ldquo;Landfall was blocked&rdquo;. Confirm, then click <strong>Open Anyway</strong> again.</li>
             </ol>
-            <p class="buy-small">On macOS 13 and 14 you can also Control-click Landfall in Applications and choose <strong>Open</strong>. You only do this once.</p>
+            <p class="dl-note">On macOS 13 and 14 you can instead Control-click Landfall in Applications and choose <strong>Open</strong>. You only do this once.</p>
           </article>
 
-          <article class="dl-card" id="windows" data-file="https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-Setup-x64.exe">
-            <h3>Windows</h3>
-            <p class="dl-req">Windows 10 or 11, 64-bit (x64)</p>
-            <div class="dl-buttons">
-              <a class="btn btn-primary" href="https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-Setup-x64.exe">Download the installer</a>
-              <a class="btn btn-ghost" href="https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-x64.msi">.msi for IT</a>
+          <article class="dl-panel" id="windows" role="tabpanel" aria-labelledby="tab-windows">
+            <div class="dl-panel-top">
+              <div>
+                <h2>Landfall for Windows</h2>
+                <p class="dl-req">Windows 10 or 11 · 64-bit (x64)</p>
+              </div>
+              <div class="dl-buttons">
+                <a class="btn btn-primary btn-lg" href="https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-Setup-x64.exe">Download for Windows</a>
+                <a class="dl-alt-link" href="https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-x64.msi">.msi package for IT</a>
+              </div>
             </div>
-            <ol class="buy-steps">
+            <h3 class="dl-steps-title">The first time you open it</h3>
+            <ol class="dl-steps">
               <li>Open <strong>Landfall-Setup-x64.exe</strong>. If your browser says the file isn&rsquo;t commonly downloaded, choose <strong>Keep</strong>.</li>
               <li>The installer isn&rsquo;t code-signed yet, so Windows says it protected your PC: click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
               <li>Landfall installs for your user, without admin rights, and opens.</li>
             </ol>
           </article>
 
-          <article class="dl-card" id="linux">
-            <h3>Linux</h3>
-            <p class="dl-req">64-bit (x86_64) with WebKitGTK 4.1: Ubuntu 22.04, Debian 12, Fedora 39 or newer</p>
-            <div class="dl-buttons">
-              <a class="btn btn-primary" href="https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-x86_64.AppImage">Download the AppImage</a>
-              <a class="btn btn-ghost" href="https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-amd64.deb">.deb</a>
+          <article class="dl-panel" id="linux" role="tabpanel" aria-labelledby="tab-linux">
+            <div class="dl-panel-top">
+              <div>
+                <h2>Landfall for Linux</h2>
+                <p class="dl-req">64-bit (x86_64) with WebKitGTK 4.1 · Ubuntu 22.04, Debian 12, Fedora 39 or newer</p>
+              </div>
+              <div class="dl-buttons">
+                <a class="btn btn-primary btn-lg" href="https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-x86_64.AppImage">Download AppImage</a>
+                <a class="dl-alt-link" href="https://github.com/factoriato/landfall-page/releases/latest/download/Landfall-amd64.deb">.deb for Debian and Ubuntu</a>
+              </div>
             </div>
-            <ol class="buy-steps">
-              <li>AppImage, any distribution: make it executable (<code>chmod +x Landfall-x86_64.AppImage</code>, or Properties › Allow executing) and open it. On Ubuntu it needs <code>libfuse2</code> (<code>libfuse2t64</code> on 24.04).</li>
-              <li>.deb, Debian and Ubuntu: <code>sudo apt install ./Landfall-amd64.deb</code>. It doesn&rsquo;t update itself: get new versions here.</li>
+            <h3 class="dl-steps-title">The first time you open it</h3>
+            <ol class="dl-steps">
+              <li><strong>AppImage</strong> (any distribution): make it executable with <code>chmod +x Landfall-x86_64.AppImage</code> (or Properties › Allow executing) and open it. Ubuntu needs <code>libfuse2</code> (<code>libfuse2t64</code> on 24.04).</li>
+              <li><strong>.deb</strong>: <code>sudo apt install ./Landfall-amd64.deb</code>. It doesn&rsquo;t update itself, so get new versions here.</li>
             </ol>
           </article>
         </div>
 
-        <div class="buy-done">
-          <p class="buy-small">After that, Landfall checks for updates by itself and installs them when you click <strong>Install and restart</strong> (the Linux .deb excepted). All versions and release notes are on <a href="https://github.com/factoriato/landfall-page/releases">GitHub</a>.</p>
-          <p class="buy-small"><a href="../">Back to Landfall</a> · <a href="../#pricing">Pricing</a> · <a href="../#faq">FAQ</a></p>
-        </div>
+        <footer class="dl-foot">
+          <p>Landfall then checks for updates by itself and installs them when you click <strong>Install and restart</strong> (except the Linux .deb). Every version and its release notes are on <a href="https://github.com/factoriato/landfall-page/releases">GitHub</a>.</p>
+          <p><a href="../">Back to Landfall</a> · <a href="../#pricing">Pricing</a> · <a href="../#faq">FAQ</a></p>
+        </footer>
       </div>
     </section>
   </main>
@@ -91,22 +113,37 @@
   <script>
     (function () {
       "use strict";
-      // The visitor's OS first; from a "Download for Mac/Windows" button (#mac, #windows) its download starts too.
+      var ids = ["mac", "windows", "linux"];
       var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
       var detected = /^Win/i.test(platform) ? "windows" : /^Mac/i.test(platform) && !(navigator.maxTouchPoints > 1) ? "mac"
-        : /Linux|X11/i.test(platform) && !/Android/.test(navigator.userAgent) ? "linux" : null;
-      var asked = location.hash.slice(1);
-      var os = document.getElementById(asked) && /^(mac|windows|linux)$/.test(asked) ? asked : detected;
-      var card = os && document.getElementById(os);
-      if (!card) return;
-      card.classList.add("is-yours");
-      card.parentNode.insertBefore(card, card.parentNode.firstChild);
-      var file = card.getAttribute("data-file");
-      if (asked === os && file) {
-        document.getElementById("dl-title").textContent = "Your download is starting…";
-        document.getElementById("dl-lede").innerHTML = "Didn&rsquo;t start? Use the button below.";
-        setTimeout(function () { location.href = file; }, 300);
+        : /Linux|X11/i.test(platform) && !/Android/.test(navigator.userAgent) ? "linux" : "mac";
+      var tablist = document.querySelector(".dl-tabs");
+      var tabs = ids.map(function (id) { return document.getElementById("tab-" + id); });
+
+      function show(id, focus) {
+        ids.forEach(function (other, i) {
+          var on = other === id;
+          tabs[i].setAttribute("aria-selected", String(on));
+          tabs[i].tabIndex = on ? 0 : -1;
+          document.getElementById(other).hidden = !on;
+        });
+        if (focus) tabs[ids.indexOf(id)].focus();
       }
+
+      tablist.hidden = false;
+      document.body.classList.add("dl-js");
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener("click", function () {
+          show(ids[i]);
+          history.replaceState(null, "", "#" + ids[i]);
+        });
+        tab.addEventListener("keydown", function (e) {
+          var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+          if (step) show(ids[(i + step + ids.length) % ids.length], true);
+        });
+      });
+      var asked = location.hash.slice(1);
+      show(ids.indexOf(asked) >= 0 ? asked : detected);
     })();
   </script>
 </body>

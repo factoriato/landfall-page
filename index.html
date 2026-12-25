@@ -84,13 +84,16 @@
         <h1 class="reveal" id="hero-title">Every project, one goal in&nbsp;sight.</h1>
         <p class="lede reveal">Milestone-based task management for teams: clear goals, firm dates and real-time progress across every project.</p>
         <div class="cta-row reveal">
-          <!-- main.js names the visitor's OS ("Download for Windows") and links to its section of the download page. -->
+          <!-- main.js points this at the visitor's file ("Download for Windows" downloads the installer) and fills the
+               "Other platforms" menu below. Phones, tablets, unknown systems and no JavaScript get the download page. -->
           <a class="btn btn-primary btn-lg" href="/landfall/download/" data-download>
             <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>Download</span>
           </a>
           <a class="btn btn-ghost btn-lg" href="https://landfall.factoriato.com/">Open in your browser</a>
         </div>
+        <details class="dl-other" data-download-other hidden><summary>Other platforms</summary><div class="dl-menu"></div></details>
+        <p class="dl-started" data-download-started role="status" hidden></p>
         <!-- Platforms are named here, in the meta description and the structured data above, the FAQ ("When can I get
              Landfall?", "Which platforms…", the first-launch answers), the closing call to action, main.js (download
              button) and download/index.html (requirements and release asset names), plus README.md. Keep them together.
@@ -532,6 +535,8 @@
             <a class="btn btn-primary btn-lg" href="/landfall/download/" data-download><span>Download</span></a>
             <a class="btn btn-ghost btn-lg" href="https://landfall.factoriato.com/">Open in your browser</a>
           </div>
+          <details class="dl-other" data-download-other hidden><summary>Other platforms</summary><div class="dl-menu"></div></details>
+          <p class="dl-started" data-download-started role="status" hidden></p>
         </div>
       </div>
     </section>
