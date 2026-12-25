@@ -4,8 +4,8 @@
 
 <h1 align="center">Landfall</h1>
 
-<p align="center"><strong>Task management that never charges per person.</strong><br>
-For teams that plan in milestones. Free for teams up to 10 people, with every view and no time limit. If your team grows past that, one price covers everyone: adding a teammate doesn't change the bill.</p>
+<p align="center"><strong>Every project, one goal in sight.</strong><br>
+Task management for teams that plan in milestones. Everyone sees what each project is delivering, and how close it is.</p>
 
 <p align="center">
   <a href="https://factoriato.com/landfall/"><strong>Website</strong></a>
