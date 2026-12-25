@@ -504,6 +504,12 @@ code {
 .feature + .feature { margin-top: 128px; }
 .feature.is-flipped { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .feature.is-flipped .feature-copy { order: 2; }
+/* After the three-shot grid the feature needs its own top margin (.feature + .feature doesn't reach it). */
+.work-grid + .feature { margin-top: 128px; }
+/* A tall, narrow shot (a task panel) gets the narrow column, so it isn't blown up next to the text. */
+@media (min-width: 881px) {
+  .feature.is-flipped:has(> .window-portrait) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
 
 .feature-icon {
   display: inline-grid;
@@ -947,7 +953,9 @@ kbd {
   .feature,
   .feature.is-flipped { grid-template-columns: 1fr; gap: 36px; }
   .feature.is-flipped .feature-copy { order: 0; }
-  .feature + .feature { margin-top: 88px; }
+  .feature + .feature,
+  .work-grid + .feature { margin-top: 88px; }
+  .window-portrait { width: 100%; max-width: 460px; justify-self: center; }
 
   .pricing { grid-template-columns: 1fr; max-width: 520px; }
   .agent { grid-template-columns: 1fr; margin-top: 88px; }

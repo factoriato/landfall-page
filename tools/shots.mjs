@@ -14,6 +14,9 @@
 // four fictional members. Before any capture, prepare() adjusts that throwaway copy:
 //   - One seeded task title names another product. It is renamed through the app's task panel, like a person would;
 //     that edit also makes the demo save its data to localStorage.
+//   - The seed has no attachments. Three fictional Drive files are written onto one task in that saved copy.
+// The attachments shot also stands in a no-op Drive provider (set through the app's own module, in the page only), so
+// the panel shows what a signed-in person sees instead of the browser demo's "Sign in with Google" box.
 // Every capture is checked: it fails if the previous name appears anywhere in the page's text. Window 1300x820 CSS px at device scale factor 2.
 // The page gets the app's own "tauri" class, so it lays out like the desktop window (room for the traffic lights,
 // which the site draws in CSS). Writes <name>-<light|dark>.png plus manifest.json with crop rectangles in CSS px.
@@ -37,6 +40,25 @@ const H = 820;
 // The app's previous name, written in two parts so this repository never contains it.
 const PREVIOUS_NAME = ["Ca", "irn"].join("");
 const KEY = "LND"; // the demo project's task key in the app's seed
+const ATTACH_TASK = 73; // "Overdue prompt: close or extend the date", in review, Laura, design
+const HOUR = 3600000;
+/** Fictional files, as the Drive provider records them: each in the Drive of the member who added it. */
+const ATTACHMENTS = [
+  { name: "Prompt spec.pdf", mimeType: "application/pdf", size: 1_840_000, by: "u-laura", ago: 50 },
+  { name: "Mockups v2.png", mimeType: "image/png", size: 3_270_000, by: "u-laura", ago: 49 },
+  { name: "Beta feedback.xlsx", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", size: 96_000, by: "u-ana", ago: 30 },
+];
+// Registers a stand-in Drive provider through the app's module (the same instance the app uses under Vite), then
+// reopens the task so the panel renders with it. It never uploads: nothing is clicked in the shot.
+const SIGNED_IN = `(async () => {
+  const { setAttachmentProvider } = await import("/src/data/attachments.ts");
+  setAttachmentProvider({ upload: async () => { throw new Error("not in screenshots"); }, pick: async () => null });
+  const { useStore } = await import("/src/store/store.ts");
+  const { taskId } = useStore.getState();
+  useStore.setState({ taskId: null });
+  await new Promise((r) => setTimeout(r, 300));
+  useStore.setState({ taskId });
+})()`;
 
 // The board remembers its grouping per project, so the grouped shot runs last.
 // Crop helpers, evaluated in the page. They return {x, y, w, h} in CSS px.
@@ -65,8 +87,11 @@ const SHOTS = [
   { name: "planning", route: "milestones?mode=plan", ready: ".ms-wl", crops: { "planning-crop": "({ x: 210, y: 0, w: 1090, h: 640 })" } },
   { name: "backlog", route: "backlog", ready: ".bl-row", crops: { "backlog-crop": "({ x: 210, y: 0, w: 1090, h: 600 })" } },
   { name: "calendar", route: "calendar", ready: ".cal-ev, .cal-empty", crops: { "calendar-crop": "({ x: 210, y: 0, w: 1090, h: 700 })" } },
-  // In the browser demo the attachments box asks to sign in with Google; the desktop app is signed in. Hidden here.
-  { name: "task", route: `board?task=${KEY}-72`, ready: ".tk-panel", css: ".tk-panel section:has(> .tk-atts) { display: none !important; }", crops: { "task-crop": "(() => { const r = __rect('.tk-panel'); return { x: r.x - 120, y: 0, w: r.w + 120, h: 660 }; })()" } },
+  // The task panel down to its attachments (added in prepare()), cropped to the panel alone.
+  {
+    name: "attachments", route: `board?task=${KEY}-${ATTACH_TASK}`, ready: ".tk-atts .tk-att", setup: SIGNED_IN, after: ".tk-att.add:not(.wide)",
+    crops: { "attachments-crop": "(() => { const p = __rect('.tk-panel'); const s = document.querySelector('.tk-panel section:has(> .tk-atts)').getBoundingClientRect(); return { x: p.x, y: 0, w: p.w, h: s.bottom + 12 }; })()" },
+  },
   {
     name: "picker", route: "board", ready: ".bd-row",
     // Press the dashed "unassigned" marker of the last open row: it opens the assignee picker.
@@ -126,6 +151,14 @@ async function capture(shot, theme) {
       await sleep(3000);
       continue;
     }
+    if (shot.setup) {
+      await evaluate(shot.setup);
+      await sleep(600);
+      if (shot.after && !(await waitFor(shot.after, 4000))) {
+        console.warn(`  ${shot.name}-${theme}: ${shot.after} did not appear`);
+        continue;
+      }
+    }
     const leak = await evaluate(`(() => {
       const re = new RegExp(${JSON.stringify(PREVIOUS_NAME)}, "i");
       const attrs = [...document.querySelectorAll("[placeholder], [title], [aria-label], img[alt]")].map((e) => [e.getAttribute("placeholder"), e.getAttribute("title"), e.getAttribute("aria-label"), e.getAttribute("alt")].join(" "));
@@ -178,8 +211,27 @@ async function renameTask() {
   await sleep(800);
 }
 
+/** Writes ATTACHMENTS onto the task in the demo's saved data (localStorage), then reloads so the app reads them. */
+async function addAttachments() {
+  const count = await evaluate(`(() => {
+    const db = JSON.parse(localStorage.getItem("landfall.local.v1"));
+    const data = Object.values(db.projects).find((d) => d.project.key === ${JSON.stringify(KEY)});
+    const task = Object.values(data.tasks).find((t) => t.number === ${ATTACH_TASK});
+    task.attachments = ${JSON.stringify(ATTACHMENTS)}.map((a, i) => {
+      const driveFileId = "demo-file-" + (i + 1);
+      return { id: "demo-att-" + (i + 1), name: a.name, mimeType: a.mimeType, size: a.size, driveFileId, url: "https://drive.google.com/file/d/" + driveFileId + "/view", by: a.by, at: Date.now() - a.ago * ${HOUR} };
+    });
+    localStorage.setItem("landfall.local.v1", JSON.stringify(db));
+    return task.attachments.length;
+  })()`);
+  if (count !== ATTACHMENTS.length) throw new Error("prepare: the attachments were not saved");
+  await send("Page.navigate", { url: "about:blank" });
+  await sleep(150);
+}
+
 async function prepare() {
   await renameTask();
+  await addAttachments();
   await send("Page.navigate", { url: `${base}/#/board` });
   await sleep(1500);
   const name = await evaluate(`document.querySelector(".side .proj b")?.textContent`);
